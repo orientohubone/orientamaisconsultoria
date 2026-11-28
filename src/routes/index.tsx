@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Target, Megaphone, Users, TrendingUp, PieChart, ClipboardCheck, Search, Lightbulb, Rocket, BarChart3, ArrowRight, CheckCircle2, Crosshair } from "lucide-react";
 import { useState } from "react";
-import fernandoUrl from "@/assets/fernando.jpeg";
+import fernandoUrl from "@/assets/fernando-hero.jpg";
 import logoUrl from "@/assets/logo orientamais.png";
 import { supabase } from "@/integrations/supabase/client";
 import { Link } from "@tanstack/react-router";
@@ -108,16 +108,20 @@ function Index() {
       {/* HERO */}
       <section className="relative overflow-hidden" style={{ background: "var(--surface-stage)" }}>
         <div className="max-w-6xl mx-auto px-6 pt-16 md:pt-24 grid md:grid-cols-2 gap-12 items-end">
-          <div className="relative order-2 md:order-1">
-            <div className="absolute -left-40 right-0 bottom-0 h-2/5 rounded-tr-3xl" style={{ background: "var(--surface-block)" }} />
-            <div className="relative mx-auto max-w-sm rounded-[2rem] border-[10px] border-accent overflow-hidden -mb-1" style={{ boxShadow: "var(--shadow-soft)" }}>
-              <img src={fernandoUrl} alt="Fernando Ramalho — Consultor Orientamais" className="w-full h-auto object-cover" />
-              <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-card/95 backdrop-blur p-4">
-                <div className="text-[11px] font-semibold text-muted-foreground">Seu consultor</div>
-                <div className="text-lg font-bold">Fernando Ramalho</div>
-                <div className="text-xs text-muted-foreground">Estratégia para pequenos negócios</div>
-              </div>
-            </div>
+          <div className="relative order-2 md:order-1 md:self-stretch min-h-[420px] md:-mt-24 md:-ml-[max(0px,calc((100vw-72rem)/2))]">
+            <img
+              src={fernandoUrl}
+              alt="Fernando Ramalho — Consultor Orientamais"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+            />
+            <div
+              className="absolute inset-y-0 right-0 w-2/5 pointer-events-none"
+              style={{ background: "linear-gradient(to right, transparent, var(--surface-stage))" }}
+            />
+            <div
+              className="absolute inset-x-0 bottom-0 h-1/3 pointer-events-none"
+              style={{ background: "linear-gradient(to bottom, transparent, var(--surface-stage))" }}
+            />
           </div>
           <div className="order-1 md:order-2 pb-8 md:pb-24">
             <Pill>Orientação 100% gratuita</Pill>
