@@ -112,13 +112,13 @@ function Index() {
             <img
               src={fernandoUrl}
               alt="Fernando Ramalho — Consultor Orientamais"
-              className="absolute inset-0 h-full w-full object-cover object-[50%_75%] md:object-[50%_60%] [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.6)_5%,black_12%)] md:[mask-image:none]"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_48%] md:object-[50%_60%] [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.6)_5%,black_12%)] md:[mask-image:none]"
             />
             <div
-              className="md:hidden absolute inset-x-0 bottom-0 h-20 pointer-events-none"
+              className="md:hidden absolute inset-x-0 bottom-0 h-28 pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(to bottom, oklch(0.985 0.004 250 / 0) 0%, oklch(0.985 0.004 250 / 0.03) 20%, oklch(0.985 0.004 250 / 0.12) 40%, oklch(0.985 0.004 250 / 0.32) 60%, oklch(0.985 0.004 250 / 0.62) 78%, oklch(0.985 0.004 250 / 0.88) 92%, var(--background) 100%)",
+                  "linear-gradient(to bottom, oklch(0.985 0.004 250 / 0) 0%, oklch(0.985 0.004 250 / 0.02) 25%, oklch(0.985 0.004 250 / 0.08) 45%, oklch(0.985 0.004 250 / 0.24) 65%, oklch(0.985 0.004 250 / 0.55) 82%, oklch(0.985 0.004 250 / 0.85) 93%, var(--background) 100%)",
               }}
             />
             <div
