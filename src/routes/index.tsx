@@ -122,6 +122,11 @@ function Index() {
               className="hidden md:block absolute inset-x-0 bottom-0 h-1/3 pointer-events-none"
               style={{ background: "linear-gradient(to bottom, transparent, var(--surface-stage))" }}
             />
+            <img
+              src="/selo-orientamais.png"
+              alt="Selo Orientação Individual 100% Gratuita — Vagas Limitadas"
+              className="pointer-events-none select-none absolute z-10 right-3 top-[44%] sm:right-5 md:right-6 md:top-[48%] w-24 sm:w-28 md:w-32 lg:w-36 h-auto -rotate-6 drop-shadow-[0_12px_24px_rgba(0,0,0,0.28)]"
+            />
           </div>
           <div className="order-1 md:order-2 pb-2 md:pb-24">
             <Pill>Orientação 100% gratuita</Pill>
