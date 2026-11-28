@@ -9,17 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as CrmRouteImport } from './routes/crm'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as CrmSprintComercialRouteImport } from './routes/crm.sprint-comercial'
-import { Route as CrmServicosRouteImport } from './routes/crm.servicos'
-import { Route as CrmFluxoVendedorRouteImport } from './routes/crm.fluxo-vendedor'
+import { Route as CrmRouteImport } from './routes/crm'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as CrmAgendaRouteImport } from './routes/crm.agenda'
+import { Route as CrmFluxoVendedorRouteImport } from './routes/crm.fluxo-vendedor'
+import { Route as CrmServicosRouteImport } from './routes/crm.servicos'
+import { Route as CrmSprintComercialRouteImport } from './routes/crm.sprint-comercial'
 
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CrmRoute = CrmRouteImport.update({
@@ -27,19 +27,14 @@ const CrmRoute = CrmRouteImport.update({
   path: '/crm',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CrmSprintComercialRoute = CrmSprintComercialRouteImport.update({
-  id: '/sprint-comercial',
-  path: '/sprint-comercial',
-  getParentRoute: () => CrmRoute,
-} as any)
-const CrmServicosRoute = CrmServicosRouteImport.update({
-  id: '/servicos',
-  path: '/servicos',
+const CrmAgendaRoute = CrmAgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
   getParentRoute: () => CrmRoute,
 } as any)
 const CrmFluxoVendedorRoute = CrmFluxoVendedorRouteImport.update({
@@ -47,9 +42,14 @@ const CrmFluxoVendedorRoute = CrmFluxoVendedorRouteImport.update({
   path: '/fluxo-vendedor',
   getParentRoute: () => CrmRoute,
 } as any)
-const CrmAgendaRoute = CrmAgendaRouteImport.update({
-  id: '/agenda',
-  path: '/agenda',
+const CrmServicosRoute = CrmServicosRouteImport.update({
+  id: '/servicos',
+  path: '/servicos',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmSprintComercialRoute = CrmSprintComercialRouteImport.update({
+  id: '/sprint-comercial',
+  path: '/sprint-comercial',
   getParentRoute: () => CrmRoute,
 } as any)
 
@@ -119,11 +119,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/crm': {
@@ -133,25 +133,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CrmRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/crm/sprint-comercial': {
-      id: '/crm/sprint-comercial'
-      path: '/sprint-comercial'
-      fullPath: '/crm/sprint-comercial'
-      preLoaderRoute: typeof CrmSprintComercialRouteImport
-      parentRoute: typeof CrmRoute
-    }
-    '/crm/servicos': {
-      id: '/crm/servicos'
-      path: '/servicos'
-      fullPath: '/crm/servicos'
-      preLoaderRoute: typeof CrmServicosRouteImport
+    '/crm/agenda': {
+      id: '/crm/agenda'
+      path: '/agenda'
+      fullPath: '/crm/agenda'
+      preLoaderRoute: typeof CrmAgendaRouteImport
       parentRoute: typeof CrmRoute
     }
     '/crm/fluxo-vendedor': {
@@ -161,11 +154,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CrmFluxoVendedorRouteImport
       parentRoute: typeof CrmRoute
     }
-    '/crm/agenda': {
-      id: '/crm/agenda'
-      path: '/agenda'
-      fullPath: '/crm/agenda'
-      preLoaderRoute: typeof CrmAgendaRouteImport
+    '/crm/servicos': {
+      id: '/crm/servicos'
+      path: '/servicos'
+      fullPath: '/crm/servicos'
+      preLoaderRoute: typeof CrmServicosRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/sprint-comercial': {
+      id: '/crm/sprint-comercial'
+      path: '/sprint-comercial'
+      fullPath: '/crm/sprint-comercial'
+      preLoaderRoute: typeof CrmSprintComercialRouteImport
       parentRoute: typeof CrmRoute
     }
   }

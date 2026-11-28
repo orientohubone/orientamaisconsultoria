@@ -136,7 +136,7 @@ async function loadLead(supabase: any, leadId: string): Promise<Lead> {
 // 1. Enriquecer diagnóstico
 export const enrichDiagnostico = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { leadId: string }) => z.object({ leadId: z.string().uuid() }).parse(i))
+  .validator((i: { leadId: string }) => z.object({ leadId: z.string().uuid() }).parse(i))
   .handler(async ({ data, context }) => {
     const lead = await loadLead(context.supabase, data.leadId);
     const json = await callAI({
@@ -161,7 +161,7 @@ export const enrichDiagnostico = createServerFn({ method: "POST" })
 // 2. Gerar análise + oportunidades
 export const generateAnalise = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { leadId: string }) => z.object({ leadId: z.string().uuid() }).parse(i))
+  .validator((i: { leadId: string }) => z.object({ leadId: z.string().uuid() }).parse(i))
   .handler(async ({ data, context }) => {
     const lead = await loadLead(context.supabase, data.leadId);
     if (!lead.diagnostico_ai) throw new Error("Gere o diagnóstico antes da análise.");
@@ -221,7 +221,7 @@ export const generateAnalise = createServerFn({ method: "POST" })
 // 3. Gerar plano de ações a partir das oportunidades selecionadas
 export const generatePlano = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { leadId: string }) => z.object({ leadId: z.string().uuid() }).parse(i))
+  .validator((i: { leadId: string }) => z.object({ leadId: z.string().uuid() }).parse(i))
   .handler(async ({ data, context }) => {
     const lead = await loadLead(context.supabase, data.leadId);
     const selecionadas = (lead.oportunidades ?? []).filter((o) => o.selecionada);
@@ -284,7 +284,7 @@ export const generatePlano = createServerFn({ method: "POST" })
 // 4. Sugerir métricas para acompanhamento
 export const suggestMetricas = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { leadId: string }) => z.object({ leadId: z.string().uuid() }).parse(i))
+  .validator((i: { leadId: string }) => z.object({ leadId: z.string().uuid() }).parse(i))
   .handler(async ({ data, context }) => {
     const lead = await loadLead(context.supabase, data.leadId);
     const parsed = await callAIStructured({
