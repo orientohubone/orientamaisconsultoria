@@ -1,0 +1,333 @@
+import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
+import { l as logoUrl } from "./logo orientamais-BvCW8YDi.mjs";
+import { s as supabase } from "./client-qqx8ggFp.mjs";
+import { L as Link } from "../_libs/tanstack__react-router.mjs";
+import { b as ArrowRight, T as Target, d as Lightbulb, k as TrendingUp, x as Crosshair, y as Megaphone, U as Users, z as ChartPie, c as ClipboardCheck, S as Search, R as Rocket, e as ChartColumn, C as CircleCheck } from "../_libs/lucide-react.mjs";
+import "../_libs/supabase__supabase-js.mjs";
+import "../_libs/supabase__postgrest-js.mjs";
+import "../_libs/supabase__realtime-js.mjs";
+import "../_libs/supabase__phoenix.mjs";
+import "../_libs/supabase__storage-js.mjs";
+import "../_libs/iceberg-js.mjs";
+import "../_libs/supabase__auth-js.mjs";
+import "../_libs/@supabase/functions-js.mjs";
+import "../_libs/tanstack__router-core.mjs";
+import "../_libs/tanstack__history.mjs";
+import "../_libs/cookie-es.mjs";
+import "../_libs/seroval.mjs";
+import "../_libs/seroval-plugins.mjs";
+import "node:stream/web";
+import "node:stream";
+import "../_libs/react-dom.mjs";
+import "util";
+import "crypto";
+import "async_hooks";
+import "stream";
+import "../_libs/isbot.mjs";
+const fernandoUrl = "/assets/fernando-hero-cjiGR9kG.jpg";
+const solucoes = [{
+  icon: Crosshair,
+  title: "Posicionamento",
+  desc: "Clareza sobre quem você é, o que faz e para quem faz."
+}, {
+  icon: Megaphone,
+  title: "Marketing e Comunicação",
+  desc: "Mensagem certa para atrair, conectar e converter."
+}, {
+  icon: Users,
+  title: "Gestão e Processos",
+  desc: "Organização que aumenta produtividade e reduz perdas."
+}, {
+  icon: TrendingUp,
+  title: "Vendas e Resultados",
+  desc: "Estratégias para vender mais, com previsibilidade."
+}, {
+  icon: ChartPie,
+  title: "Análise e Planejamento",
+  desc: "Decisões baseadas em dados e visão de futuro."
+}];
+const etapas = [{
+  n: "1",
+  icon: ClipboardCheck,
+  title: "Diagnóstico",
+  desc: "Entendemos seu negócio e os desafios reais."
+}, {
+  n: "2",
+  icon: Search,
+  title: "Análise",
+  desc: "Mergulho profundo para encontrar oportunidades."
+}, {
+  n: "3",
+  icon: Lightbulb,
+  title: "Discovery",
+  desc: "Mapeamos soluções prestadas, recursos e prioridades para sustentar a estratégia."
+}, {
+  n: "4",
+  icon: Rocket,
+  title: "Execução",
+  desc: "Implementação com orientação prática."
+}, {
+  n: "5",
+  icon: ChartColumn,
+  title: "Resultados",
+  desc: "Acompanhamento para garantir crescimento."
+}];
+function Pill({
+  children,
+  dark = false
+}) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: `inline-flex items-center rounded-full px-4 py-1.5 text-xs font-semibold ${dark ? "bg-accent text-accent-foreground" : "bg-primary text-primary-foreground"}`, children });
+}
+function LogoBadge() {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "inline-flex items-center rounded-full bg-accent px-4 py-2", children: /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: logoUrl, alt: "Orientamais", className: "h-6 w-auto" }) });
+}
+function Index() {
+  const [sent, setSent] = reactExports.useState(false);
+  const [loading, setLoading] = reactExports.useState(false);
+  const [error, setError] = reactExports.useState(null);
+  const [form, setForm] = reactExports.useState({
+    nome: "",
+    whatsapp: "",
+    tipo_negocio: "",
+    cnpj: "",
+    solucoes_prestadas: "",
+    desafios_reais: "",
+    objetivos_organizacionais: ""
+  });
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
+    const {
+      error: dbError
+    } = await supabase.from("leads").insert({
+      nome: form.nome.trim(),
+      whatsapp: form.whatsapp.trim(),
+      tipo_negocio: form.tipo_negocio.trim() || null,
+      cnpj: form.cnpj.trim() || null,
+      solucoes_prestadas: form.solucoes_prestadas.trim() || null,
+      desafios_reais: form.desafios_reais.trim() || null,
+      objetivos_organizacionais: form.objetivos_organizacionais.trim() || null
+    });
+    setLoading(false);
+    if (dbError) {
+      setError("Não foi possível enviar agora. Tente novamente.");
+      return;
+    }
+    setSent(true);
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "theme-landing min-h-screen", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("header", { className: "sticky top-0 z-30 bg-background/80 backdrop-blur border-b border-border", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-6xl mx-auto px-4 md:px-6 py-3 md:py-4 flex items-center justify-between gap-3", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(LogoBadge, {}),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("nav", { className: "hidden md:flex items-center gap-8 text-sm text-muted-foreground", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#sobre", className: "hover:text-foreground transition", children: "Sobre" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#solucoes", className: "hover:text-foreground transition", children: "Soluções" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#etapas", className: "hover:text-foreground transition", children: "Etapas" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/crm", className: "hover:text-foreground transition", children: "Painel" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: "#agendar", className: "inline-flex items-center gap-2 rounded-full bg-primary px-4 md:px-5 py-2 md:py-2.5 text-xs md:text-sm font-semibold text-primary-foreground hover:opacity-90 transition shrink-0", children: [
+        "Quero minha vaga ",
+        /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-3.5 w-3.5 md:h-4 md:w-4" })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "relative overflow-hidden", style: {
+      background: "var(--surface-stage)"
+    }, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-6xl mx-auto px-4 md:px-6 pt-8 md:pt-24 grid md:grid-cols-2 gap-6 md:gap-12 items-end", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative order-2 md:order-1 md:self-stretch h-[360px] sm:h-[420px] md:h-auto md:min-h-[420px] -mx-4 md:mx-0 md:-mt-24 md:-ml-[calc(max(0px,(100vw-72rem)/2)+1.5rem)]", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: fernandoUrl, alt: "Fernando Ramalho — Consultor Orientamais", className: "absolute inset-0 h-full w-full object-cover object-[50%_60%]" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "md:hidden absolute inset-x-0 top-0 h-16 pointer-events-none", style: {
+          background: "linear-gradient(to top, transparent, var(--surface-stage))"
+        } }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "hidden md:block absolute inset-y-0 right-0 w-2/5 pointer-events-none", style: {
+          background: "linear-gradient(to right, transparent, var(--surface-stage))"
+        } }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-x-0 bottom-0 h-1/3 pointer-events-none", style: {
+          background: "linear-gradient(to bottom, transparent, var(--surface-stage))"
+        } })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "order-1 md:order-2 pb-2 md:pb-24", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { children: "Orientação 100% gratuita" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "mt-4 md:mt-6 text-[2rem] sm:text-4xl md:text-6xl leading-[1.1] md:leading-[1.05] tracking-tight font-light", children: [
+          "Orientação que gera ",
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-extrabold", children: "clareza." }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("br", {}),
+          "Decisão que gera ",
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-extrabold", children: "resultado." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-4 md:mt-6 text-sm md:text-base text-muted-foreground max-w-md", children: "Soluções práticas para empreendedores que querem crescer com estratégia, método e direção." }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 md:mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: "#agendar", className: "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm md:text-base font-semibold text-primary-foreground hover:opacity-90 transition", children: [
+            "Agendar orientação gratuita ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#solucoes", className: "inline-flex items-center justify-center rounded-full border border-border bg-card px-6 py-3 text-sm md:text-base font-semibold hover:bg-secondary transition", children: "Ver soluções" })
+        ] })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { id: "sobre", className: "max-w-6xl mx-auto px-4 md:px-6 py-14 md:py-24 text-center", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { children: "Sobre a orientação" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "mt-5 md:mt-6 mx-auto max-w-2xl text-2xl md:text-4xl leading-snug font-light", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-extrabold", children: "Orientação" }),
+        " gratuita para empreendedores que querem crescer com ",
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-extrabold", children: "estratégia" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10 md:mt-16 grid sm:grid-cols-3 gap-8 md:gap-12", children: [{
+        icon: Target,
+        label: "Foco",
+        desc: "No que realmente gera resultado para o seu negócio."
+      }, {
+        icon: Lightbulb,
+        label: "Estratégia",
+        desc: "Para competir melhor e se posicionar no mercado."
+      }, {
+        icon: TrendingUp,
+        label: "Crescimento",
+        desc: "Com direção, métrica e ação em cada etapa."
+      }].map((p) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto h-12 w-12 md:h-14 md:w-14 rounded-full bg-primary flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(p.icon, { className: "h-5 w-5 md:h-6 md:w-6 text-primary-foreground" }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "mt-4 md:mt-5 text-lg md:text-xl font-semibold", children: p.label }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 md:mt-3 text-sm text-muted-foreground max-w-[15rem] mx-auto", children: p.desc })
+      ] }, p.label)) })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { id: "solucoes", className: "max-w-6xl mx-auto px-4 md:px-6 py-14 md:py-20", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid md:grid-cols-2 gap-4 md:gap-8 items-start mb-8 md:mb-12", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { children: "Soluções" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 md:mt-5 text-2xl md:text-4xl leading-tight font-medium", children: "O que você vai destravar na sessão" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground md:pt-12 max-w-md", children: "Cada orientação é construída a partir da realidade do seu negócio. Trabalhamos os pilares que mais influenciam o crescimento: posicionamento, comunicação, gestão, vendas e planejamento." })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid md:grid-cols-3 gap-3 md:gap-4", children: [
+        solucoes.map((s, i) => {
+          const tone = i === 0 ? "bg-primary text-primary-foreground md:col-span-2" : i === 2 ? "bg-accent text-accent-foreground" : "bg-secondary text-foreground border border-border";
+          return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: `rounded-2xl md:rounded-3xl p-5 md:p-7 min-h-[140px] md:min-h-[200px] flex flex-col justify-between ${tone}`, children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(s.icon, { className: "h-5 w-5 md:h-6 md:w-6 opacity-80" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "mt-3 md:mt-4 text-lg md:text-xl font-semibold", children: s.title }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 md:mt-2 text-sm opacity-75 max-w-sm", children: s.desc })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 md:mt-6 text-xs font-semibold opacity-60", children: [
+              "0",
+              i + 1
+            ] })
+          ] }, s.title);
+        }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: "#agendar", className: "rounded-2xl md:rounded-3xl p-5 md:p-7 min-h-[140px] md:min-h-[200px] flex flex-col justify-between bg-card border border-dashed border-border hover:border-foreground transition", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-5 w-5 md:h-6 md:w-6" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-lg md:text-xl font-semibold", children: "Comece agora" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 md:mt-2 text-sm text-muted-foreground", children: "Reserve sua vaga gratuita." })
+          ] })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { id: "etapas", className: "max-w-6xl mx-auto px-4 md:px-6 py-14 md:py-24 text-center", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { children: "Como funciona" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "mt-5 md:mt-6 text-2xl md:text-4xl font-light", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-extrabold", children: "5 passos" }),
+        " até o seu próximo nível"
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10 md:mt-16 grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-10", children: etapas.map((e) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "last:col-span-2 md:last:col-span-1", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto h-12 w-12 md:h-14 md:w-14 rounded-full bg-primary flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(e.icon, { className: "h-5 w-5 md:h-6 md:w-6 text-primary-foreground" }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 md:mt-4 text-xs font-semibold text-muted-foreground", children: [
+          "Etapa ",
+          e.n
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "mt-1 text-base md:text-lg font-semibold", children: e.title }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 md:mt-2 text-xs md:text-sm text-muted-foreground max-w-[14rem] mx-auto", children: e.desc })
+      ] }, e.n)) })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "agendar", className: "max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-20", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid md:grid-cols-5 gap-4", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative overflow-hidden md:col-span-2 rounded-2xl md:rounded-3xl bg-accent text-accent-foreground p-6 md:p-10 flex flex-col justify-between", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: "/pessoalaptop.jpg", alt: "", "aria-hidden": "true", className: "absolute inset-0 h-full w-full object-cover object-center" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 pointer-events-none bg-gradient-to-b from-accent/85 via-accent/70 to-accent/90" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative z-10", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { children: "Garanta sua vaga" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "mt-5 md:mt-6 text-2xl md:text-3xl font-light leading-tight", children: [
+            "Empreendedor, você não precisa ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-extrabold", children: "fazer tudo sozinho." })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 md:mt-4 text-sm text-accent-foreground/85", children: "Você precisa de direção, estratégia e alguém ao seu lado para te ajudar a chegar lá." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "relative z-10 mt-6 md:mt-10 space-y-2.5 md:space-y-3", children: ["Sessão 100% gratuita e sem compromisso", "Diagnóstico personalizado do seu negócio", "Plano de ação prático para os próximos passos"].map((t) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex items-start gap-3 text-sm", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { className: "h-5 w-5 text-primary mt-0.5 shrink-0" }),
+          " ",
+          t
+        ] }, t)) })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "md:col-span-3 rounded-2xl md:rounded-3xl bg-secondary border border-border p-6 md:p-10", children: sent ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "h-full flex flex-col items-center justify-center text-center py-12", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-14 w-14 rounded-full bg-primary flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { className: "h-7 w-7 text-primary-foreground" }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "mt-5 text-2xl font-bold", children: "Vaga reservada!" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-muted-foreground text-sm", children: "Em breve entraremos em contato para agendar sua orientação gratuita." })
+      ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("form", { onSubmit: handleSubmit, className: "space-y-4", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-xs font-semibold text-muted-foreground", children: "Nome" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("input", { required: true, type: "text", value: form.nome, onChange: (e) => setForm({
+            ...form,
+            nome: e.target.value
+          }), spellCheck: false, autoCapitalize: "off", autoCorrect: "off", placeholder: "Seu nome", className: "mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-xs font-semibold text-muted-foreground", children: "WhatsApp" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("input", { required: true, type: "tel", value: form.whatsapp, onChange: (e) => setForm({
+            ...form,
+            whatsapp: e.target.value
+          }), spellCheck: false, autoCapitalize: "off", autoCorrect: "off", placeholder: "(00) 00000-0000", className: "mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-xs font-semibold text-muted-foreground", children: "Seu negócio" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "text", value: form.tipo_negocio, onChange: (e) => setForm({
+              ...form,
+              tipo_negocio: e.target.value
+            }), spellCheck: false, autoCapitalize: "off", autoCorrect: "off", placeholder: "O que você faz?", className: "mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition" })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-xs font-semibold text-muted-foreground", children: "CNPJ" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "text", value: form.cnpj, onChange: (e) => setForm({
+              ...form,
+              cnpj: e.target.value
+            }), spellCheck: false, autoCapitalize: "off", autoCorrect: "off", placeholder: "Opcional", className: "mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition" })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-xs font-semibold text-muted-foreground", children: "Soluções prestadas" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("textarea", { rows: 2, value: form.solucoes_prestadas, onChange: (e) => setForm({
+            ...form,
+            solucoes_prestadas: e.target.value
+          }), spellCheck: false, autoCapitalize: "off", autoCorrect: "off", placeholder: "Liste as soluções que você já entrega hoje", className: "mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition resize-none" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-xs font-semibold text-muted-foreground", children: "Desafios reais" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("textarea", { rows: 2, value: form.desafios_reais, onChange: (e) => setForm({
+            ...form,
+            desafios_reais: e.target.value
+          }), spellCheck: false, autoCapitalize: "off", autoCorrect: "off", placeholder: "O que mais te trava hoje?", className: "mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition resize-none" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-xs font-semibold text-muted-foreground", children: "Objetivos" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("textarea", { rows: 2, value: form.objetivos_organizacionais, onChange: (e) => setForm({
+            ...form,
+            objetivos_organizacionais: e.target.value
+          }), spellCheck: false, autoCapitalize: "off", autoCorrect: "off", placeholder: "Onde você quer chegar?", className: "mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition resize-none" })
+        ] }),
+        error && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-destructive", children: error }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { disabled: loading, type: "submit", className: "w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground font-semibold py-3.5 hover:opacity-90 transition disabled:opacity-60", children: loading ? "Enviando..." : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+          "Garantir minha vaga ",
+          /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
+        ] }) })
+      ] }) })
+    ] }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("footer", { className: "border-t border-border mt-10", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(LogoBadge, {}),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-xs text-muted-foreground", children: [
+        "© ",
+        (/* @__PURE__ */ new Date()).getFullYear(),
+        " Orientamais. Todos os direitos reservados."
+      ] })
+    ] }) })
+  ] });
+}
+export {
+  Index as component
+};

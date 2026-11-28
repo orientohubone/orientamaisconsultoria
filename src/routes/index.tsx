@@ -91,7 +91,7 @@ function Index() {
     <div className="theme-landing min-h-screen">
       {/* NAV */}
       <header className="sticky top-0 z-30 bg-background/80 backdrop-blur border-b border-border">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-3 md:py-4 flex items-center justify-between gap-3">
           <LogoBadge />
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
             <a href="#sobre" className="hover:text-foreground transition">Sobre</a>
@@ -99,23 +99,27 @@ function Index() {
             <a href="#etapas" className="hover:text-foreground transition">Etapas</a>
             <Link to="/crm" className="hover:text-foreground transition">Painel</Link>
           </nav>
-          <a href="#agendar" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition">
-            Quero minha vaga <ArrowRight className="h-4 w-4" />
+          <a href="#agendar" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 md:px-5 py-2 md:py-2.5 text-xs md:text-sm font-semibold text-primary-foreground hover:opacity-90 transition shrink-0">
+            Quero minha vaga <ArrowRight className="h-3.5 w-3.5 md:h-4 md:w-4" />
           </a>
         </div>
       </header>
 
       {/* HERO */}
       <section className="relative overflow-hidden" style={{ background: "var(--surface-stage)" }}>
-        <div className="max-w-6xl mx-auto px-6 pt-16 md:pt-24 grid md:grid-cols-2 gap-12 items-end">
-          <div className="relative order-2 md:order-1 md:self-stretch min-h-[420px] md:-mt-24 md:-ml-[max(0px,calc((100vw-72rem)/2))]">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 pt-8 md:pt-24 grid md:grid-cols-2 gap-6 md:gap-12 items-end">
+          <div className="relative order-2 md:order-1 md:self-stretch h-[360px] sm:h-[420px] md:h-auto md:min-h-[420px] -mx-4 md:mx-0 md:-mt-24 md:-ml-[calc(max(0px,(100vw-72rem)/2)+1.5rem)]">
             <img
               src={fernandoUrl}
               alt="Fernando Ramalho — Consultor Orientamais"
               className="absolute inset-0 h-full w-full object-cover object-[50%_60%]"
             />
             <div
-              className="absolute inset-y-0 right-0 w-2/5 pointer-events-none"
+              className="md:hidden absolute inset-x-0 top-0 h-16 pointer-events-none"
+              style={{ background: "linear-gradient(to top, transparent, var(--surface-stage))" }}
+            />
+            <div
+              className="hidden md:block absolute inset-y-0 right-0 w-2/5 pointer-events-none"
               style={{ background: "linear-gradient(to right, transparent, var(--surface-stage))" }}
             />
             <div
@@ -123,20 +127,20 @@ function Index() {
               style={{ background: "linear-gradient(to bottom, transparent, var(--surface-stage))" }}
             />
           </div>
-          <div className="order-1 md:order-2 pb-8 md:pb-24">
+          <div className="order-1 md:order-2 pb-2 md:pb-24">
             <Pill>Orientação 100% gratuita</Pill>
-            <h1 className="mt-6 text-4xl md:text-6xl leading-[1.05] tracking-tight font-light">
+            <h1 className="mt-4 md:mt-6 text-[2rem] sm:text-4xl md:text-6xl leading-[1.1] md:leading-[1.05] tracking-tight font-light">
               Orientação que gera <span className="font-extrabold">clareza.</span><br />
               Decisão que gera <span className="font-extrabold">resultado.</span>
             </h1>
-            <p className="mt-6 text-base text-muted-foreground max-w-md">
+            <p className="mt-4 md:mt-6 text-sm md:text-base text-muted-foreground max-w-md">
               Soluções práticas para empreendedores que querem crescer com estratégia, método e direção.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#agendar" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90 transition">
+            <div className="mt-6 md:mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+              <a href="#agendar" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm md:text-base font-semibold text-primary-foreground hover:opacity-90 transition">
                 Agendar orientação gratuita <ArrowRight className="h-4 w-4" />
               </a>
-              <a href="#solucoes" className="inline-flex items-center rounded-full border border-border bg-card px-6 py-3 font-semibold hover:bg-secondary transition">
+              <a href="#solucoes" className="inline-flex items-center justify-center rounded-full border border-border bg-card px-6 py-3 text-sm md:text-base font-semibold hover:bg-secondary transition">
                 Ver soluções
               </a>
             </div>
@@ -145,85 +149,85 @@ function Index() {
       </section>
 
       {/* SOBRE */}
-      <section id="sobre" className="max-w-6xl mx-auto px-6 py-24 text-center">
+      <section id="sobre" className="max-w-6xl mx-auto px-4 md:px-6 py-14 md:py-24 text-center">
         <Pill>Sobre a orientação</Pill>
-        <h2 className="mt-6 mx-auto max-w-2xl text-3xl md:text-4xl leading-snug font-light">
+        <h2 className="mt-5 md:mt-6 mx-auto max-w-2xl text-2xl md:text-4xl leading-snug font-light">
           <span className="font-extrabold">Orientação</span> gratuita para empreendedores que querem crescer com <span className="font-extrabold">estratégia</span>
         </h2>
-        <div className="mt-16 grid sm:grid-cols-3 gap-12">
+        <div className="mt-10 md:mt-16 grid sm:grid-cols-3 gap-8 md:gap-12">
           {[
             { icon: Target, label: "Foco", desc: "No que realmente gera resultado para o seu negócio." },
             { icon: Lightbulb, label: "Estratégia", desc: "Para competir melhor e se posicionar no mercado." },
             { icon: TrendingUp, label: "Crescimento", desc: "Com direção, métrica e ação em cada etapa." },
           ].map((p) => (
             <div key={p.label}>
-              <div className="mx-auto h-14 w-14 rounded-full bg-primary flex items-center justify-center">
-                <p.icon className="h-6 w-6 text-primary-foreground" />
+              <div className="mx-auto h-12 w-12 md:h-14 md:w-14 rounded-full bg-primary flex items-center justify-center">
+                <p.icon className="h-5 w-5 md:h-6 md:w-6 text-primary-foreground" />
               </div>
-              <h3 className="mt-5 text-xl font-semibold">{p.label}</h3>
-              <p className="mt-3 text-sm text-muted-foreground max-w-[15rem] mx-auto">{p.desc}</p>
+              <h3 className="mt-4 md:mt-5 text-lg md:text-xl font-semibold">{p.label}</h3>
+              <p className="mt-2 md:mt-3 text-sm text-muted-foreground max-w-[15rem] mx-auto">{p.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* SOLUÇÕES */}
-      <section id="solucoes" className="max-w-6xl mx-auto px-6 py-20">
-        <div className="grid md:grid-cols-2 gap-8 items-start mb-12">
+      <section id="solucoes" className="max-w-6xl mx-auto px-4 md:px-6 py-14 md:py-20">
+        <div className="grid md:grid-cols-2 gap-4 md:gap-8 items-start mb-8 md:mb-12">
           <div>
             <Pill>Soluções</Pill>
-            <h2 className="mt-5 text-3xl md:text-4xl leading-tight font-medium">O que você vai destravar na sessão</h2>
+            <h2 className="mt-4 md:mt-5 text-2xl md:text-4xl leading-tight font-medium">O que você vai destravar na sessão</h2>
           </div>
           <p className="text-sm text-muted-foreground md:pt-12 max-w-md">
             Cada orientação é construída a partir da realidade do seu negócio. Trabalhamos os pilares que mais influenciam o crescimento: posicionamento, comunicação, gestão, vendas e planejamento.
           </p>
         </div>
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid md:grid-cols-3 gap-3 md:gap-4">
           {solucoes.map((s, i) => {
             const tone = i === 0 ? "bg-primary text-primary-foreground md:col-span-2" : i === 2 ? "bg-accent text-accent-foreground" : "bg-secondary text-foreground border border-border";
             return (
-              <div key={s.title} className={`rounded-3xl p-7 min-h-[200px] flex flex-col justify-between ${tone}`}>
+              <div key={s.title} className={`rounded-2xl md:rounded-3xl p-5 md:p-7 min-h-[140px] md:min-h-[200px] flex flex-col justify-between ${tone}`}>
                 <div>
-                  <s.icon className="h-6 w-6 opacity-80" />
-                  <h3 className="mt-4 text-xl font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-sm opacity-75 max-w-sm">{s.desc}</p>
+                  <s.icon className="h-5 w-5 md:h-6 md:w-6 opacity-80" />
+                  <h3 className="mt-3 md:mt-4 text-lg md:text-xl font-semibold">{s.title}</h3>
+                  <p className="mt-1.5 md:mt-2 text-sm opacity-75 max-w-sm">{s.desc}</p>
                 </div>
-                <div className="mt-6 text-xs font-semibold opacity-60">0{i + 1}</div>
+                <div className="mt-4 md:mt-6 text-xs font-semibold opacity-60">0{i + 1}</div>
               </div>
             );
           })}
-          <a href="#agendar" className="rounded-3xl p-7 min-h-[200px] flex flex-col justify-between bg-card border border-dashed border-border hover:border-foreground transition">
-            <ArrowRight className="h-6 w-6" />
+          <a href="#agendar" className="rounded-2xl md:rounded-3xl p-5 md:p-7 min-h-[140px] md:min-h-[200px] flex flex-col justify-between bg-card border border-dashed border-border hover:border-foreground transition">
+            <ArrowRight className="h-5 w-5 md:h-6 md:w-6" />
             <div>
-              <h3 className="text-xl font-semibold">Comece agora</h3>
-              <p className="mt-2 text-sm text-muted-foreground">Reserve sua vaga gratuita.</p>
+              <h3 className="text-lg md:text-xl font-semibold">Comece agora</h3>
+              <p className="mt-1.5 md:mt-2 text-sm text-muted-foreground">Reserve sua vaga gratuita.</p>
             </div>
           </a>
         </div>
       </section>
 
       {/* ETAPAS */}
-      <section id="etapas" className="max-w-6xl mx-auto px-6 py-24 text-center">
+      <section id="etapas" className="max-w-6xl mx-auto px-4 md:px-6 py-14 md:py-24 text-center">
         <Pill>Como funciona</Pill>
-        <h2 className="mt-6 text-3xl md:text-4xl font-light"><span className="font-extrabold">5 passos</span> até o seu próximo nível</h2>
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-5 gap-10">
+        <h2 className="mt-5 md:mt-6 text-2xl md:text-4xl font-light"><span className="font-extrabold">5 passos</span> até o seu próximo nível</h2>
+        <div className="mt-10 md:mt-16 grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-10">
           {etapas.map((e) => (
-            <div key={e.n}>
-              <div className="mx-auto h-14 w-14 rounded-full bg-primary flex items-center justify-center">
-                <e.icon className="h-6 w-6 text-primary-foreground" />
+            <div key={e.n} className="last:col-span-2 md:last:col-span-1">
+              <div className="mx-auto h-12 w-12 md:h-14 md:w-14 rounded-full bg-primary flex items-center justify-center">
+                <e.icon className="h-5 w-5 md:h-6 md:w-6 text-primary-foreground" />
               </div>
-              <div className="mt-4 text-xs font-semibold text-muted-foreground">Etapa {e.n}</div>
-              <h3 className="mt-1 text-lg font-semibold">{e.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{e.desc}</p>
+              <div className="mt-3 md:mt-4 text-xs font-semibold text-muted-foreground">Etapa {e.n}</div>
+              <h3 className="mt-1 text-base md:text-lg font-semibold">{e.title}</h3>
+              <p className="mt-1.5 md:mt-2 text-xs md:text-sm text-muted-foreground max-w-[14rem] mx-auto">{e.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* CTA FORM */}
-      <section id="agendar" className="max-w-6xl mx-auto px-6 py-20">
+      <section id="agendar" className="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-20">
         <div className="grid md:grid-cols-5 gap-4">
-          <div className="relative overflow-hidden md:col-span-2 rounded-3xl bg-accent text-accent-foreground p-8 md:p-10 flex flex-col justify-between">
+          <div className="relative overflow-hidden md:col-span-2 rounded-2xl md:rounded-3xl bg-accent text-accent-foreground p-6 md:p-10 flex flex-col justify-between">
             <img
               src="/pessoalaptop.jpg"
               alt=""
@@ -235,12 +239,12 @@ function Index() {
             />
             <div className="relative z-10">
               <Pill>Garanta sua vaga</Pill>
-              <h2 className="mt-6 text-3xl font-light leading-tight">
+              <h2 className="mt-5 md:mt-6 text-2xl md:text-3xl font-light leading-tight">
                 Empreendedor, você não precisa <span className="font-extrabold">fazer tudo sozinho.</span>
               </h2>
-              <p className="mt-4 text-sm text-accent-foreground/85">Você precisa de direção, estratégia e alguém ao seu lado para te ajudar a chegar lá.</p>
+              <p className="mt-3 md:mt-4 text-sm text-accent-foreground/85">Você precisa de direção, estratégia e alguém ao seu lado para te ajudar a chegar lá.</p>
             </div>
-            <ul className="relative z-10 mt-10 space-y-3">
+            <ul className="relative z-10 mt-6 md:mt-10 space-y-2.5 md:space-y-3">
               {["Sessão 100% gratuita e sem compromisso", "Diagnóstico personalizado do seu negócio", "Plano de ação prático para os próximos passos"].map((t) => (
                 <li key={t} className="flex items-start gap-3 text-sm">
                   <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 shrink-0" /> {t}
@@ -249,7 +253,7 @@ function Index() {
             </ul>
           </div>
 
-          <div className="md:col-span-3 rounded-3xl bg-secondary border border-border p-8 md:p-10">
+          <div className="md:col-span-3 rounded-2xl md:rounded-3xl bg-secondary border border-border p-6 md:p-10">
             {sent ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
                 <div className="h-14 w-14 rounded-full bg-primary flex items-center justify-center"><CheckCircle2 className="h-7 w-7 text-primary-foreground" /></div>
@@ -260,7 +264,7 @@ function Index() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div><label className="text-xs font-semibold text-muted-foreground">Nome</label><input required type="text" value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Seu nome" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition" /></div>
                 <div><label className="text-xs font-semibold text-muted-foreground">WhatsApp</label><input required type="tel" value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="(00) 00000-0000" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition" /></div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div><label className="text-xs font-semibold text-muted-foreground">Seu negócio</label><input type="text" value={form.tipo_negocio} onChange={(e) => setForm({ ...form, tipo_negocio: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="O que você faz?" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition" /></div>
                   <div><label className="text-xs font-semibold text-muted-foreground">CNPJ</label><input type="text" value={form.cnpj} onChange={(e) => setForm({ ...form, cnpj: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Opcional" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition" /></div>
                 </div>

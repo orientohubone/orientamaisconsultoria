@@ -61,24 +61,24 @@ function LoginPage() {
     <div className="theme-landing min-h-screen flex flex-col">
       {/* HEADER */}
       <header className="border-b border-border bg-background/80 backdrop-blur">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-3 md:py-4 flex items-center justify-between gap-3">
           <Link to="/" className="inline-flex items-center rounded-full bg-accent px-4 py-2">
             <img src={logoUrl} alt="Orientamais" className="h-6 w-auto" />
           </Link>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold hover:bg-secondary transition"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 md:px-5 py-2 md:py-2.5 text-xs md:text-sm font-semibold hover:bg-secondary transition shrink-0"
           >
-            <ArrowLeft className="h-4 w-4" /> Voltar para o site
+            <ArrowLeft className="h-3.5 w-3.5 md:h-4 md:w-4" /> Voltar para o site
           </Link>
         </div>
       </header>
 
       {/* MAIN */}
-      <main className="flex-1 flex items-center justify-center px-6 py-12 md:py-20">
+      <main className="flex-1 flex items-center justify-center px-4 md:px-6 py-8 md:py-20">
         <div className="w-full max-w-5xl grid md:grid-cols-5 gap-4">
           {/* VISUAL SUPPORT CARD */}
-          <div className="relative overflow-hidden md:col-span-2 rounded-3xl bg-accent text-accent-foreground p-8 md:p-10 flex flex-col justify-between min-h-[320px]">
+          <div className="relative overflow-hidden md:col-span-2 rounded-2xl md:rounded-3xl bg-accent text-accent-foreground p-6 md:p-10 flex flex-col justify-between min-h-[240px] md:min-h-[320px]">
             <img
               src="/pessoalaptop.jpg"
               alt=""
@@ -99,7 +99,7 @@ function LoginPage() {
               </p>
             </div>
 
-            <ul className="relative z-10 mt-10 space-y-3">
+            <ul className="relative z-10 mt-6 md:mt-10 space-y-2.5 md:space-y-3">
               {[
                 "Gestão de leads e fluxo comercial",
                 "Agenda de orientações e sprint",
@@ -114,7 +114,7 @@ function LoginPage() {
           </div>
 
           {/* FORM CARD */}
-          <div className="md:col-span-3 rounded-3xl bg-secondary border border-border p-8 md:p-10 flex flex-col justify-center">
+          <div className="md:col-span-3 rounded-2xl md:rounded-3xl bg-secondary border border-border p-6 md:p-10 flex flex-col justify-center">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h1 className="text-3xl font-light tracking-tight">
