@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Target, Megaphone, Users, TrendingUp, PieChart, ClipboardCheck, Search, Lightbulb, Rocket, BarChart3, ArrowRight, CheckCircle2, Crosshair, ChevronRight } from "lucide-react";
+import { Target, Megaphone, Users, TrendingUp, PieChart, ClipboardCheck, Search, Lightbulb, Rocket, BarChart3, ArrowRight, CheckCircle2, Crosshair } from "lucide-react";
 import { useState } from "react";
 import fernandoUrl from "@/assets/fernando.jpeg";
 import logoUrl from "@/assets/logo orientamais.png";
@@ -13,6 +13,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Sessão de orientação gratuita: clareza, estratégia e direção para o seu negócio crescer com método. Garanta sua vaga." },
       { property: "og:title", content: "Orientamais | Orientação Gratuita para Empreendedores" },
       { property: "og:description", content: "Sessão de orientação gratuita: clareza, estratégia e direção para o seu negócio crescer." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -34,9 +36,19 @@ const etapas = [
   { n: "5", icon: BarChart3, title: "Resultados", desc: "Acompanhamento para garantir crescimento." },
 ];
 
-function Logo() {
+function Pill({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
-    <img src={logoUrl} alt="Orientamais" className="h-10 w-auto" />
+    <span className={`inline-flex items-center rounded-full px-4 py-1.5 text-xs font-semibold ${dark ? "bg-accent text-accent-foreground" : "bg-primary text-primary-foreground"}`}>
+      {children}
+    </span>
+  );
+}
+
+function LogoBadge() {
+  return (
+    <span className="inline-flex items-center rounded-full bg-accent px-4 py-2">
+      <img src={logoUrl} alt="Orientamais" className="h-6 w-auto" />
+    </span>
   );
 }
 
@@ -76,185 +88,175 @@ function Index() {
   }
 
   return (
-    <div className="min-h-screen text-foreground" style={{ background: "var(--gradient-hero)" }}>
+    <div className="theme-landing min-h-screen">
       {/* NAV */}
-      <header className="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
-        <Logo />
-        <div className="flex items-center gap-3">
-          <Link to="/crm" className="hidden sm:inline-flex text-xs font-semibold uppercase tracking-widest text-muted-foreground hover:text-primary transition">
-            Painel
-          </Link>
-          <a href="#agendar" className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition">
+      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur border-b border-border">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <LogoBadge />
+          <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
+            <a href="#sobre" className="hover:text-foreground transition">Sobre</a>
+            <a href="#solucoes" className="hover:text-foreground transition">Soluções</a>
+            <a href="#etapas" className="hover:text-foreground transition">Etapas</a>
+            <Link to="/crm" className="hover:text-foreground transition">Painel</Link>
+          </nav>
+          <a href="#agendar" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition">
             Quero minha vaga <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       </header>
 
       {/* HERO */}
-      <section className="max-w-7xl mx-auto px-6 pt-8 pb-20 grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary mb-6 uppercase tracking-widest">
-            <span className="h-2 w-2 rounded-full bg-primary animate-pulse" /> Orientação 100% Gratuita
-          </div>
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95] tracking-tight">
-            ORIENTAÇÃO<br />
-            QUE GERA CLAREZA.<br />
-            <span className="text-primary">DECISÃO QUE<br />GERA RESULTADO.</span>
-          </h1>
-          <p className="mt-6 text-lg text-muted-foreground max-w-xl uppercase tracking-wide font-medium">
-            Soluções práticas para empreendedores que querem{" "}
-            <span className="text-primary">crescer com estratégia.</span>
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a href="#agendar" className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-primary-foreground hover:opacity-90 transition" style={{ boxShadow: "var(--shadow-glow)" }}>
-              Agendar orientação gratuita <ArrowRight className="h-5 w-5" />
-            </a>
-            <a href="#solucoes" className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 font-semibold hover:bg-secondary transition">
-              Ver soluções
-            </a>
-          </div>
-
-          <div className="mt-10 grid grid-cols-3 gap-4 max-w-lg">
-            {[
-              { label: "FOCO", desc: "no que realmente gera resultado." },
-              { label: "ESTRATÉGIA", desc: "para competir e se posicionar." },
-              { label: "CRESCIMENTO", desc: "com direção, métrica e ação." },
-            ].map((p) => (
-              <div key={p.label} className="border-l-2 border-primary pl-3">
-                <div className="text-primary text-xs font-bold tracking-wider">{p.label}</div>
-                <div className="text-xs text-muted-foreground mt-1 leading-snug">{p.desc}</div>
+      <section className="relative overflow-hidden" style={{ background: "var(--surface-stage)" }}>
+        <div className="max-w-6xl mx-auto px-6 pt-16 md:pt-24 grid md:grid-cols-2 gap-12 items-end">
+          <div className="relative order-2 md:order-1">
+            <div className="absolute -left-40 right-0 bottom-0 h-2/5 rounded-tr-3xl" style={{ background: "var(--surface-block)" }} />
+            <div className="relative mx-auto max-w-sm rounded-[2rem] border-[10px] border-accent overflow-hidden -mb-1" style={{ boxShadow: "var(--shadow-soft)" }}>
+              <img src={fernandoUrl} alt="Fernando Ramalho — Consultor Orientamais" className="w-full h-auto object-cover" />
+              <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-card/95 backdrop-blur p-4">
+                <div className="text-[11px] font-semibold text-muted-foreground">Seu consultor</div>
+                <div className="text-lg font-bold">Fernando Ramalho</div>
+                <div className="text-xs text-muted-foreground">Estratégia para pequenos negócios</div>
               </div>
-            ))}
+            </div>
           </div>
-        </div>
-
-        <div className="relative">
-          <div className="absolute -inset-4 bg-primary/20 blur-3xl rounded-full" />
-          <div className="relative rounded-3xl overflow-hidden border border-primary/30" style={{ boxShadow: "var(--shadow-card)" }}>
-            <img src={fernandoUrl} alt="Fernando Ramalho — Consultor Orientamais" className="w-full h-auto object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 p-6">
-              <div className="text-xs uppercase tracking-widest text-primary font-bold">Seu consultor</div>
-              <div className="text-2xl font-bold mt-1">Fernando Ramalho</div>
-              <div className="text-sm text-muted-foreground">Especialista em estratégia para pequenos negócios</div>
+          <div className="order-1 md:order-2 pb-8 md:pb-24">
+            <Pill>Orientação 100% gratuita</Pill>
+            <h1 className="mt-6 text-4xl md:text-6xl leading-[1.05] tracking-tight font-light">
+              Orientação que gera <span className="font-extrabold">clareza.</span><br />
+              Decisão que gera <span className="font-extrabold">resultado.</span>
+            </h1>
+            <p className="mt-6 text-base text-muted-foreground max-w-md">
+              Soluções práticas para empreendedores que querem crescer com estratégia, método e direção.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#agendar" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90 transition">
+                Agendar orientação gratuita <ArrowRight className="h-4 w-4" />
+              </a>
+              <a href="#solucoes" className="inline-flex items-center rounded-full border border-border bg-card px-6 py-3 font-semibold hover:bg-secondary transition">
+                Ver soluções
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SOLUÇÕES */}
-      <section id="solucoes" className="max-w-7xl mx-auto px-6 py-20">
-        <div className="text-center mb-14">
-          <div className="inline-block border border-primary/40 rounded-full px-5 py-1.5 text-xs font-bold tracking-widest text-primary uppercase">
-            Soluções que transformam negócios
-          </div>
-          <h2 className="mt-6 text-4xl md:text-5xl font-bold">O que você vai destravar na sessão</h2>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {solucoes.map((s) => (
-            <div key={s.title} className="group rounded-2xl border border-border bg-card backdrop-blur-sm p-6 hover:border-primary/60 transition" style={{ boxShadow: "var(--shadow-card)" }}>
-              <div className="h-12 w-12 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition">
-                <s.icon className="h-6 w-6 text-primary" />
+      {/* SOBRE */}
+      <section id="sobre" className="max-w-6xl mx-auto px-6 py-24 text-center">
+        <Pill>Sobre a orientação</Pill>
+        <h2 className="mt-6 mx-auto max-w-2xl text-3xl md:text-4xl leading-snug font-light">
+          <span className="font-extrabold">Orientação</span> gratuita para empreendedores que querem crescer com <span className="font-extrabold">estratégia</span>
+        </h2>
+        <div className="mt-16 grid sm:grid-cols-3 gap-12">
+          {[
+            { icon: Target, label: "Foco", desc: "No que realmente gera resultado para o seu negócio." },
+            { icon: Lightbulb, label: "Estratégia", desc: "Para competir melhor e se posicionar no mercado." },
+            { icon: TrendingUp, label: "Crescimento", desc: "Com direção, métrica e ação em cada etapa." },
+          ].map((p) => (
+            <div key={p.label}>
+              <div className="mx-auto h-14 w-14 rounded-full bg-primary flex items-center justify-center">
+                <p.icon className="h-6 w-6 text-primary-foreground" />
               </div>
-              <h3 className="text-lg font-bold tracking-wide uppercase">{s.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+              <h3 className="mt-5 text-xl font-semibold">{p.label}</h3>
+              <p className="mt-3 text-sm text-muted-foreground max-w-[15rem] mx-auto">{p.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* COMO FUNCIONA */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <div className="text-center mb-14">
-          <div className="inline-block text-primary text-xs font-bold tracking-widest uppercase border-y border-primary py-1.5 px-6">
-            Como funciona
+      {/* SOLUÇÕES */}
+      <section id="solucoes" className="max-w-6xl mx-auto px-6 py-20">
+        <div className="grid md:grid-cols-2 gap-8 items-start mb-12">
+          <div>
+            <Pill>Soluções</Pill>
+            <h2 className="mt-5 text-3xl md:text-4xl leading-tight font-medium">O que você vai destravar na sessão</h2>
           </div>
-          <h2 className="mt-6 text-4xl md:text-5xl font-bold">5 passos até o seu próximo nível</h2>
+          <p className="text-sm text-muted-foreground md:pt-12 max-w-md">
+            Cada orientação é construída a partir da realidade do seu negócio. Trabalhamos os pilares que mais influenciam o crescimento: posicionamento, comunicação, gestão, vendas e planejamento.
+          </p>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-          {etapas.map((e, i) => (
-            <div key={e.n} className="relative text-center">
-              <div className="relative mx-auto h-16 w-16 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-black text-xl" style={{ boxShadow: "var(--shadow-glow)" }}>
-                {e.n}
+        <div className="grid md:grid-cols-3 gap-4">
+          {solucoes.map((s, i) => {
+            const tone = i === 0 ? "bg-primary text-primary-foreground md:col-span-2" : i === 2 ? "bg-accent text-accent-foreground" : "bg-secondary text-foreground border border-border";
+            return (
+              <div key={s.title} className={`rounded-3xl p-7 min-h-[200px] flex flex-col justify-between ${tone}`}>
+                <div>
+                  <s.icon className="h-6 w-6 opacity-80" />
+                  <h3 className="mt-4 text-xl font-semibold">{s.title}</h3>
+                  <p className="mt-2 text-sm opacity-75 max-w-sm">{s.desc}</p>
+                </div>
+                <div className="mt-6 text-xs font-semibold opacity-60">0{i + 1}</div>
               </div>
-              <e.icon className="h-7 w-7 text-primary mx-auto mt-4" />
-              <h3 className="mt-3 font-bold uppercase tracking-wide text-sm">{e.title}</h3>
-              <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{e.desc}</p>
-              {i < etapas.length - 1 && (
-                <ChevronRight className="hidden md:block absolute top-5 -right-5 h-6 w-6 text-primary/60" />
-              )}
+            );
+          })}
+          <a href="#agendar" className="rounded-3xl p-7 min-h-[200px] flex flex-col justify-between bg-card border border-dashed border-border hover:border-foreground transition">
+            <ArrowRight className="h-6 w-6" />
+            <div>
+              <h3 className="text-xl font-semibold">Comece agora</h3>
+              <p className="mt-2 text-sm text-muted-foreground">Reserve sua vaga gratuita.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      {/* ETAPAS */}
+      <section id="etapas" className="max-w-6xl mx-auto px-6 py-24 text-center">
+        <Pill>Como funciona</Pill>
+        <h2 className="mt-6 text-3xl md:text-4xl font-light"><span className="font-extrabold">5 passos</span> até o seu próximo nível</h2>
+        <div className="mt-16 grid grid-cols-2 md:grid-cols-5 gap-10">
+          {etapas.map((e) => (
+            <div key={e.n}>
+              <div className="mx-auto h-14 w-14 rounded-full bg-primary flex items-center justify-center">
+                <e.icon className="h-6 w-6 text-primary-foreground" />
+              </div>
+              <div className="mt-4 text-xs font-semibold text-muted-foreground">Etapa {e.n}</div>
+              <h3 className="mt-1 text-lg font-semibold">{e.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{e.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* CTA FORM */}
-      <section id="agendar" className="max-w-5xl mx-auto px-6 py-20">
-        <div className="rounded-3xl border-2 border-primary/40 p-8 md:p-12 relative overflow-hidden" style={{ background: "linear-gradient(135deg, oklch(0.22 0.05 155 / 0.8), oklch(0.15 0.04 155 / 0.8))", boxShadow: "var(--shadow-glow)" }}>
-          <div className="absolute -top-20 -right-20 h-60 w-60 rounded-full bg-primary/20 blur-3xl" />
-          <div className="relative grid md:grid-cols-2 gap-10 items-center">
+      <section id="agendar" className="max-w-6xl mx-auto px-6 py-20">
+        <div className="grid md:grid-cols-5 gap-4">
+          <div className="md:col-span-2 rounded-3xl bg-accent text-accent-foreground p-8 md:p-10 flex flex-col justify-between">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold uppercase">
-                Empreendedor, você não precisa{" "}
-                <span className="text-primary">fazer tudo sozinho.</span>
+              <Pill>Garanta sua vaga</Pill>
+              <h2 className="mt-6 text-3xl font-light leading-tight">
+                Empreendedor, você não precisa <span className="font-extrabold">fazer tudo sozinho.</span>
               </h2>
-              <p className="mt-4 text-muted-foreground">
-                Você precisa de direção, estratégia e alguém ao seu lado para te ajudar a{" "}
-                <span className="text-primary font-semibold">chegar lá.</span>
-              </p>
-              <ul className="mt-6 space-y-3">
-                {["Sessão 100% gratuita e sem compromisso", "Diagnóstico personalizado do seu negócio", "Plano de ação prático para os próximos passos"].map((t) => (
-                  <li key={t} className="flex items-start gap-3 text-sm">
-                    <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 shrink-0" /> {t}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-4 text-sm opacity-70">Você precisa de direção, estratégia e alguém ao seu lado para te ajudar a chegar lá.</p>
             </div>
+            <ul className="mt-10 space-y-3">
+              {["Sessão 100% gratuita e sem compromisso", "Diagnóstico personalizado do seu negócio", "Plano de ação prático para os próximos passos"].map((t) => (
+                <li key={t} className="flex items-start gap-3 text-sm">
+                  <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 shrink-0" /> {t}
+                </li>
+              ))}
+            </ul>
+          </div>
 
+          <div className="md:col-span-3 rounded-3xl bg-secondary border border-border p-8 md:p-10">
             {sent ? (
-              <div className="rounded-2xl bg-primary/15 border border-primary/40 p-8 text-center">
-                <CheckCircle2 className="h-12 w-12 text-primary mx-auto" />
-                <h3 className="mt-4 text-2xl font-bold">Vaga reservada!</h3>
+              <div className="h-full flex flex-col items-center justify-center text-center py-12">
+                <div className="h-14 w-14 rounded-full bg-primary flex items-center justify-center"><CheckCircle2 className="h-7 w-7 text-primary-foreground" /></div>
+                <h3 className="mt-5 text-2xl font-bold">Vaga reservada!</h3>
                 <p className="mt-2 text-muted-foreground text-sm">Em breve entraremos em contato para agendar sua orientação gratuita.</p>
               </div>
             ) : (
-              <form
-                onSubmit={handleSubmit}
-                className="rounded-2xl bg-background/60 backdrop-blur border border-border p-6 space-y-4"
-              >
-                <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Nome</label>
-                  <input required value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" className="mt-1 w-full rounded-lg bg-input border border-border px-4 py-3 text-sm focus:border-primary focus:outline-none" placeholder="Seu nome" />
-                </div>
-                <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">WhatsApp</label>
-                  <input required type="tel" value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" className="mt-1 w-full rounded-lg bg-input border border-border px-4 py-3 text-sm focus:border-primary focus:outline-none" placeholder="(00) 00000-0000" />
-                </div>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div><label className="text-xs font-semibold text-muted-foreground">Nome</label><input required type="text" value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Seu nome" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition" /></div>
+                <div><label className="text-xs font-semibold text-muted-foreground">WhatsApp</label><input required type="tel" value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="(00) 00000-0000" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition" /></div>
                 <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Seu negócio</label>
-                    <input value={form.tipo_negocio} onChange={(e) => setForm({ ...form, tipo_negocio: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" className="mt-1 w-full rounded-lg bg-input border border-border px-4 py-3 text-sm focus:border-primary focus:outline-none" placeholder="O que você faz?" />
-                  </div>
-                  <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">CNPJ</label>
-                    <input value={form.cnpj} onChange={(e) => setForm({ ...form, cnpj: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" className="mt-1 w-full rounded-lg bg-input border border-border px-4 py-3 text-sm focus:border-primary focus:outline-none" placeholder="Opcional" />
-                  </div>
+                  <div><label className="text-xs font-semibold text-muted-foreground">Seu negócio</label><input type="text" value={form.tipo_negocio} onChange={(e) => setForm({ ...form, tipo_negocio: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="O que você faz?" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition" /></div>
+                  <div><label className="text-xs font-semibold text-muted-foreground">CNPJ</label><input type="text" value={form.cnpj} onChange={(e) => setForm({ ...form, cnpj: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Opcional" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition" /></div>
                 </div>
-                <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Soluções prestadas</label>
-                  <textarea rows={2} value={form.solucoes_prestadas} onChange={(e) => setForm({ ...form, solucoes_prestadas: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" className="mt-1 w-full rounded-lg bg-input border border-border px-4 py-3 text-sm focus:border-primary focus:outline-none resize-none" placeholder="Liste as soluções que você já entrega hoje" />
-                </div>
-                <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Desafios reais</label>
-                  <textarea rows={2} value={form.desafios_reais} onChange={(e) => setForm({ ...form, desafios_reais: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" className="mt-1 w-full rounded-lg bg-input border border-border px-4 py-3 text-sm focus:border-primary focus:outline-none resize-none" placeholder="O que mais te trava hoje?" />
-                </div>
-                <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Objetivos</label>
-                  <textarea rows={2} value={form.objetivos_organizacionais} onChange={(e) => setForm({ ...form, objetivos_organizacionais: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" className="mt-1 w-full rounded-lg bg-input border border-border px-4 py-3 text-sm focus:border-primary focus:outline-none resize-none" placeholder="Onde você quer chegar?" />
-                </div>
+                <div><label className="text-xs font-semibold text-muted-foreground">Soluções prestadas</label><textarea rows={2} value={form.solucoes_prestadas} onChange={(e) => setForm({ ...form, solucoes_prestadas: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Liste as soluções que você já entrega hoje" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition resize-none" /></div>
+                <div><label className="text-xs font-semibold text-muted-foreground">Desafios reais</label><textarea rows={2} value={form.desafios_reais} onChange={(e) => setForm({ ...form, desafios_reais: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="O que mais te trava hoje?" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition resize-none" /></div>
+                <div><label className="text-xs font-semibold text-muted-foreground">Objetivos</label><textarea rows={2} value={form.objetivos_organizacionais} onChange={(e) => setForm({ ...form, objetivos_organizacionais: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Onde você quer chegar?" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition resize-none" /></div>
                 {error && <p className="text-xs text-destructive">{error}</p>}
-                <button disabled={loading} type="submit" className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-foreground font-bold py-3.5 hover:opacity-90 transition disabled:opacity-60">
-                  {loading ? "Enviando..." : <>Garantir minha vaga <ArrowRight className="h-5 w-5" /></>}
+                <button disabled={loading} type="submit" className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground font-semibold py-3.5 hover:opacity-90 transition disabled:opacity-60">
+                  {loading ? "Enviando..." : <>Garantir minha vaga <ArrowRight className="h-4 w-4" /></>}
                 </button>
               </form>
             )}
@@ -262,9 +264,9 @@ function Index() {
         </div>
       </section>
 
-      <footer className="border-t border-border/40 mt-10">
-        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <Logo />
+      <footer className="border-t border-border mt-10">
+        <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <LogoBadge />
           <div className="text-xs text-muted-foreground">© {new Date().getFullYear()} Orientamais. Todos os direitos reservados.</div>
         </div>
       </footer>
