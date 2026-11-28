@@ -108,22 +108,25 @@ function Index() {
       {/* HERO */}
       <section className="relative overflow-hidden" style={{ background: "var(--surface-stage)" }}>
         <div className="max-w-6xl mx-auto px-4 md:px-6 pt-8 md:pt-24 grid md:grid-cols-2 gap-6 md:gap-12 items-end">
-          <div className="relative order-2 md:order-1 md:self-stretch h-[360px] sm:h-[420px] md:h-auto md:min-h-[420px] -mx-4 md:mx-0 md:-mt-24 md:-ml-[calc(max(0px,(100vw-72rem)/2)+1.5rem)]">
+          <div className="relative order-2 md:order-1 md:self-stretch h-[430px] sm:h-[460px] md:h-auto md:min-h-[420px] -mx-4 md:mx-0 md:-mt-24 md:-ml-[calc(max(0px,(100vw-72rem)/2)+1.5rem)]">
             <img
               src={fernandoUrl}
               alt="Fernando Ramalho — Consultor Orientamais"
-              className="absolute inset-0 h-full w-full object-cover object-[50%_60%]"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_75%] md:object-[50%_60%] [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.6)_5%,black_12%)] md:[mask-image:none]"
             />
             <div
-              className="md:hidden absolute inset-x-0 top-0 h-16 pointer-events-none"
-              style={{ background: "linear-gradient(to top, transparent, var(--surface-stage))" }}
+              className="md:hidden absolute inset-x-0 bottom-0 h-20 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(to bottom, oklch(0.985 0.004 250 / 0) 0%, oklch(0.985 0.004 250 / 0.03) 20%, oklch(0.985 0.004 250 / 0.12) 40%, oklch(0.985 0.004 250 / 0.32) 60%, oklch(0.985 0.004 250 / 0.62) 78%, oklch(0.985 0.004 250 / 0.88) 92%, var(--background) 100%)",
+              }}
             />
             <div
               className="hidden md:block absolute inset-y-0 right-0 w-2/5 pointer-events-none"
               style={{ background: "linear-gradient(to right, transparent, var(--surface-stage))" }}
             />
             <div
-              className="absolute inset-x-0 bottom-0 h-1/3 pointer-events-none"
+              className="hidden md:block absolute inset-x-0 bottom-0 h-1/3 pointer-events-none"
               style={{ background: "linear-gradient(to bottom, transparent, var(--surface-stage))" }}
             />
           </div>
