@@ -112,7 +112,7 @@ function Index() {
             <img
               src={fernandoUrl}
               alt="Fernando Ramalho — Consultor Orientamais"
-              className="absolute inset-0 h-full w-full object-cover object-top"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_60%]"
             />
             <div
               className="absolute inset-y-0 right-0 w-2/5 pointer-events-none"
@@ -223,15 +223,24 @@ function Index() {
       {/* CTA FORM */}
       <section id="agendar" className="max-w-6xl mx-auto px-6 py-20">
         <div className="grid md:grid-cols-5 gap-4">
-          <div className="md:col-span-2 rounded-3xl bg-accent text-accent-foreground p-8 md:p-10 flex flex-col justify-between">
-            <div>
+          <div className="relative overflow-hidden md:col-span-2 rounded-3xl bg-accent text-accent-foreground p-8 md:p-10 flex flex-col justify-between">
+            <img
+              src="/pessoalaptop.jpg"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+            <div
+              className="absolute inset-0 pointer-events-none bg-gradient-to-b from-accent/85 via-accent/70 to-accent/90"
+            />
+            <div className="relative z-10">
               <Pill>Garanta sua vaga</Pill>
               <h2 className="mt-6 text-3xl font-light leading-tight">
                 Empreendedor, você não precisa <span className="font-extrabold">fazer tudo sozinho.</span>
               </h2>
-              <p className="mt-4 text-sm opacity-70">Você precisa de direção, estratégia e alguém ao seu lado para te ajudar a chegar lá.</p>
+              <p className="mt-4 text-sm text-accent-foreground/85">Você precisa de direção, estratégia e alguém ao seu lado para te ajudar a chegar lá.</p>
             </div>
-            <ul className="mt-10 space-y-3">
+            <ul className="relative z-10 mt-10 space-y-3">
               {["Sessão 100% gratuita e sem compromisso", "Diagnóstico personalizado do seu negócio", "Plano de ação prático para os próximos passos"].map((t) => (
                 <li key={t} className="flex items-start gap-3 text-sm">
                   <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 shrink-0" /> {t}
