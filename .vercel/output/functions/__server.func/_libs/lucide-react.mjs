@@ -534,6 +534,26 @@ var DollarSign = createLucideIcon("dollar-sign", [["line", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ExternalLink = createLucideIcon("external-link", [
+	["path", {
+		d: "M15 3h6v6",
+		key: "1q9fwt"
+	}],
+	["path", {
+		d: "M10 14 21 3",
+		key: "gplh6r"
+	}],
+	["path", {
+		d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6",
+		key: "a6xqqp"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var EyeOff = createLucideIcon("eye-off", [
 	["path", {
 		d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
@@ -671,46 +691,6 @@ var Handshake = createLucideIcon("handshake", [
 	["path", {
 		d: "M3 4h8",
 		key: "1ep09j"
-	}]
-]);
-/**
-* @license lucide-react v0.575.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var LayoutGrid = createLucideIcon("layout-grid", [
-	["rect", {
-		width: "7",
-		height: "7",
-		x: "3",
-		y: "3",
-		rx: "1",
-		key: "1g98yp"
-	}],
-	["rect", {
-		width: "7",
-		height: "7",
-		x: "14",
-		y: "3",
-		rx: "1",
-		key: "6d4xhi"
-	}],
-	["rect", {
-		width: "7",
-		height: "7",
-		x: "14",
-		y: "14",
-		rx: "1",
-		key: "nxv5o0"
-	}],
-	["rect", {
-		width: "7",
-		height: "7",
-		x: "3",
-		y: "14",
-		rx: "1",
-		key: "1bb6yr"
 	}]
 ]);
 /**
@@ -1242,4 +1222,4 @@ var X = createLucideIcon("x", [["path", {
 	d: "m6 6 12 12",
 	key: "d8bk6v"
 }]]);
-export { CalendarCheck as $, GripVertical as A, Clock3 as B, LogOut as C, Lightbulb as D, ListChecks as E, DollarSign as F, ChevronUp as G, ClipboardCheck as H, Crosshair as I, ChevronDown as J, ChevronRight as K, CreditCard as L, FileDown as M, Eye as N, LayoutGrid as O, EyeOff as P, CalendarDays as Q, Copy as R, Maximize2 as S, LoaderCircle as T, CircleDot as U, Clipboard as V, CircleCheck as W, ChartPie as X, Check as Y, ChartColumn as Z, Package as _, TrendingUp as a, MessageCircle as b, Sparkles as c, Save as d, Building2 as et, Rocket as f, PanelLeft as g, Phone as h, UsersRound as i, Funnel as j, Handshake as k, Send as l, Plus as m, Workflow as n, ArrowLeft as nt, Trash2 as o, Power as p, ChevronLeft as q, Users as r, Target as s, X as t, ArrowRight as tt, Search as u, Minimize2 as v, Lock as w, Megaphone as x, MessageSquareText as y, Clock as z };
+export { CalendarCheck as $, Funnel as A, Clock3 as B, LogOut as C, Lightbulb as D, ListChecks as E, DollarSign as F, ChevronUp as G, ClipboardCheck as H, Crosshair as I, ChevronDown as J, ChevronRight as K, CreditCard as L, Eye as M, EyeOff as N, Handshake as O, ExternalLink as P, CalendarDays as Q, Copy as R, Maximize2 as S, LoaderCircle as T, CircleDot as U, Clipboard as V, CircleCheck as W, ChartPie as X, Check as Y, ChartColumn as Z, Package as _, TrendingUp as a, MessageCircle as b, Sparkles as c, Save as d, Building2 as et, Rocket as f, PanelLeft as g, Phone as h, UsersRound as i, FileDown as j, GripVertical as k, Send as l, Plus as m, Workflow as n, ArrowLeft as nt, Trash2 as o, Power as p, ChevronLeft as q, Users as r, Target as s, X as t, ArrowRight as tt, Search as u, Minimize2 as v, Lock as w, Megaphone as x, MessageSquareText as y, Clock as z };

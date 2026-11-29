@@ -225,6 +225,58 @@ function Index() {
         </div>
       </section>
 
+      {/* PROPÓSITO / POR QUE É GRATUITO */}
+      <section id="proposito" className="max-w-6xl mx-auto px-4 md:px-6 py-10 md:py-16">
+        <div className="rounded-2xl md:rounded-3xl bg-[var(--surface-stage)] border border-border p-6 sm:p-8 md:p-12 grid md:grid-cols-12 gap-8 md:gap-10 items-center">
+          <div className="md:col-span-7">
+            <Pill>Propósito</Pill>
+            <h2 className="mt-5 text-2xl sm:text-3xl md:text-4xl font-light leading-tight tracking-tight">
+              Por que essa orientação é <span className="font-extrabold">100% gratuita?</span>
+            </h2>
+            <p className="mt-4 md:mt-5 text-sm md:text-base text-muted-foreground leading-relaxed max-w-xl">
+              Eu tenho muitos motivos para cobrar, mas decidi entregar totalmente gratuito. Isso faz parte do meu propósito com empreendedores no Brasil, desenvolvimento de negócios e fomento da inovação.
+            </p>
+            <div className="mt-6 flex items-center gap-2.5 text-xs md:text-sm font-semibold text-foreground">
+              <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+              <span>Fernando Ramalho — Orientamais</span>
+            </div>
+          </div>
+
+          <div className="md:col-span-5 space-y-3">
+            {[
+              {
+                icon: Users,
+                title: "Empreendedores no Brasil",
+                desc: "Apoio real para quem constrói e movimenta negócios todos os dias.",
+              },
+              {
+                icon: TrendingUp,
+                title: "Desenvolvimento de negócios",
+                desc: "Mais clareza, estrutura e estratégia para destravar o crescimento.",
+              },
+              {
+                icon: Lightbulb,
+                title: "Fomento da inovação",
+                desc: "Visão moderna e soluções práticas aplicadas à realidade da sua empresa.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl bg-card border border-border p-4 md:p-5 flex items-start gap-3.5"
+              >
+                <div className="h-9 w-9 rounded-full bg-primary flex items-center justify-center shrink-0">
+                  <item.icon className="h-4 w-4 text-primary-foreground" />
+                </div>
+                <div>
+                  <h3 className="text-sm md:text-base font-semibold">{item.title}</h3>
+                  <p className="mt-0.5 text-xs md:text-sm text-muted-foreground">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA FORM */}
       <section id="agendar" className="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-20">
         <div className="grid md:grid-cols-5 gap-4">
