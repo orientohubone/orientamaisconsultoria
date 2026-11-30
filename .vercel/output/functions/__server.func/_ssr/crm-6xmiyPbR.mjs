@@ -4,15 +4,15 @@ import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { t as supabase } from "./client-B1pZYDSU.mjs";
 import { A as Funnel, C as LogOut, D as Lightbulb, E as ListChecks, G as ChevronUp, H as ClipboardCheck, J as ChevronDown, L as CreditCard, Q as CalendarDays, R as Copy, S as Maximize2, T as LoaderCircle, Y as Check, Z as ChartColumn, _ as Package, a as TrendingUp, c as Sparkles, d as Save, et as Building2, f as Rocket, h as Phone, j as FileDown, k as GripVertical, m as Plus, o as Trash2, s as Target, t as X, u as Search, v as Minimize2, z as Clock } from "../_libs/lucide-react.mjs";
 import { n as stringType, t as objectType } from "../_libs/zod.mjs";
-import { a as getServerFnById, i as TSS_SERVER_FUNCTION, r as createServerFn } from "./server-BddSflnu.mjs";
-import { t as requireSupabaseAuth } from "./auth-middleware-C6vemSmc.mjs";
-import { i as cn, n as CrmShell } from "./CrmShell-C0l_2Klf.mjs";
+import { a as getServerFnById, i as TSS_SERVER_FUNCTION, r as createServerFn } from "./server-h6jIxjjr.mjs";
+import { t as requireSupabaseAuth } from "./auth-middleware-DVrQTd2l.mjs";
+import { i as cn, n as CrmShell } from "./CrmShell-xk7AsITb.mjs";
 import { o as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
 import { a as Portal, i as Overlay, n as Content, o as Root, r as Description, s as Title, t as Close } from "../_libs/@radix-ui/react-dialog.mjs";
-import { n as PopoverContent, r as PopoverTrigger, t as Popover } from "./popover-Bjv6wG5h.mjs";
+import { n as PopoverContent, r as PopoverTrigger, t as Popover } from "./popover-CPjj1TAx.mjs";
 import { a as PROPOSAL_STATUS_LABELS, c as formatBRL, i as PAYMENT_LABELS, l as parseEntregaveis, n as ITEM_STATUS_LABELS, o as PROPOSAL_STATUS_STYLES, r as ITEM_STATUS_STYLES } from "./types-Vh4Yfouc.mjs";
 import { t as logo_orientamais_default } from "./logo orientamais-BoAgi4Aj.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/crm-CttvdWUC.js
+// node_modules/.nitro/vite/services/ssr/assets/crm-6xmiyPbR.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function useServerFn(serverFn) {

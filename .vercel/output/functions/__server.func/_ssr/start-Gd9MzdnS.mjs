@@ -1,8 +1,8 @@
-import { n as createMiddleware } from "./server-BddSflnu.mjs";
+import { n as createMiddleware } from "./server-h6jIxjjr.mjs";
 import { Nt as isPromise } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as renderErrorPage } from "./ssr.mjs";
 import { t as supabase } from "./client-B1pZYDSU.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/start-Brpo3-ID.js
+// node_modules/.nitro/vite/services/ssr/assets/start-Gd9MzdnS.js
 function dedupeSerializationAdapters(deduped, serializationAdapters) {
 	for (let i = 0, len = serializationAdapters.length; i < len; i++) {
 		const current = serializationAdapters[i];

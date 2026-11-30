@@ -2,7 +2,7 @@ import { o as __toESM } from "../_runtime.mjs";
 import { d as Link, i as useRouterState } from "../_libs/@tanstack/react-router+[...].mjs";
 import { C as LogOut, K as ChevronRight, P as ExternalLink, Q as CalendarDays, _ as Package, g as PanelLeft, i as UsersRound, n as Workflow, s as Target, t as X } from "../_libs/lucide-react.mjs";
 import { t as supabase } from "./client-B1pZYDSU.mjs";
-import { n as favicon_orientamais_default } from "./router-BfNoJzQp.mjs";
+import { n as favicon_orientamais_default } from "./router-BFwTbPDZ.mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { n as Slot } from "../_libs/@radix-ui/react-primitive+[...].mjs";
 import { n as clsx, t as cva } from "../_libs/class-variance-authority+clsx.mjs";
@@ -11,7 +11,7 @@ import { o as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].m
 import { t as Root } from "../_libs/radix-ui__react-separator.mjs";
 import { a as Portal, i as Overlay, n as Content, o as Root$1, r as Description, s as Title, t as Close } from "../_libs/@radix-ui/react-dialog.mjs";
 import { a as Trigger, i as Root3, n as Portal$1, r as Provider, t as Content2 } from "../_libs/@radix-ui/react-tooltip+[...].mjs";
-// node_modules/.nitro/vite/services/ssr/assets/CrmShell-C0l_2Klf.js
+// node_modules/.nitro/vite/services/ssr/assets/CrmShell-xk7AsITb.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function cn(...inputs) {

@@ -2,10 +2,10 @@ import { o as __toESM } from "../_runtime.mjs";
 import { f as useNavigate } from "../_libs/@tanstack/react-router+[...].mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { K as ChevronRight, Q as CalendarDays, R as Copy, V as Clipboard, Y as Check, b as MessageCircle, s as Target } from "../_libs/lucide-react.mjs";
-import { n as CrmShell } from "./CrmShell-C0l_2Klf.mjs";
+import { n as CrmShell } from "./CrmShell-xk7AsITb.mjs";
 import { t as supabase } from "./client-B1pZYDSU.mjs";
 import { o as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
-// node_modules/.nitro/vite/services/ssr/assets/crm.fluxo-vendedor-D6ZT3Hr8.js
+// node_modules/.nitro/vite/services/ssr/assets/crm.fluxo-vendedor-CRDgymzf.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var STEPS = [

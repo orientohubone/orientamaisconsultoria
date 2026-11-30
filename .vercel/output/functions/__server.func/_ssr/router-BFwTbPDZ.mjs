@@ -5,7 +5,7 @@ import { t as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
 import { c as lazyRouteComponent, d as Link, l as createFileRoute, n as Scripts, o as createRouter, p as useRouter, r as HeadContent, s as Outlet, u as createRootRouteWithContext } from "../_libs/@tanstack/react-router+[...].mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { o as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
-// node_modules/.nitro/vite/services/ssr/assets/router-BfNoJzQp.js
+// node_modules/.nitro/vite/services/ssr/assets/router-BFwTbPDZ.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var styles_default = "/assets/styles-BV2N7EbO.css";
@@ -218,7 +218,7 @@ var Route$6 = createFileRoute("/")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$6, "component")
 });
-var $$splitComponentImporter$5 = () => import("./crm-CttvdWUC.mjs");
+var $$splitComponentImporter$5 = () => import("./crm-6xmiyPbR.mjs");
 var Route$5 = createFileRoute("/crm")({
 	head: () => ({ meta: [{ title: "CRM — Orientamais" }] }),
 	component: lazyRouteComponent($$splitComponentImporter$5, "component")
@@ -228,22 +228,22 @@ var Route$4 = createFileRoute("/login")({
 	head: () => ({ meta: [{ title: "Entrar — Orientamais CRM" }] }),
 	component: lazyRouteComponent($$splitComponentImporter$4, "component")
 });
-var $$splitComponentImporter$3 = () => import("./crm.agenda-CnRGC4cb.mjs");
+var $$splitComponentImporter$3 = () => import("./crm.agenda-vpmVPgTC.mjs");
 var Route$3 = createFileRoute("/crm/agenda")({
 	head: () => ({ meta: [{ title: "Agenda — Orientamais" }] }),
 	component: lazyRouteComponent($$splitComponentImporter$3, "component")
 });
-var $$splitComponentImporter$2 = () => import("./crm.fluxo-vendedor-D6ZT3Hr8.mjs");
+var $$splitComponentImporter$2 = () => import("./crm.fluxo-vendedor-CRDgymzf.mjs");
 var Route$2 = createFileRoute("/crm/fluxo-vendedor")({
 	head: () => ({ meta: [{ title: "Fluxo Vendedor — Orientamais" }] }),
 	component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-var $$splitComponentImporter$1 = () => import("./crm.servicos-STrPqgD1.mjs");
+var $$splitComponentImporter$1 = () => import("./crm.servicos-BszgISft.mjs");
 var Route$1 = createFileRoute("/crm/servicos")({
 	head: () => ({ meta: [{ title: "Catálogo de Serviços — Orientamais" }] }),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./crm.sprint-comercial-BZ42NhA7.mjs");
+var $$splitComponentImporter = () => import("./crm.sprint-comercial-C212GK3X.mjs");
 var Route = createFileRoute("/crm/sprint-comercial")({
 	head: () => ({ meta: [{ title: "Sprint Comercial — Orientamais" }] }),
 	component: lazyRouteComponent($$splitComponentImporter, "component")

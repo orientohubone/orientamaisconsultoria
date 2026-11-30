@@ -1,11 +1,11 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { f as useNavigate } from "../_libs/@tanstack/react-router+[...].mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
-import { n as CrmShell } from "./CrmShell-C0l_2Klf.mjs";
+import { n as CrmShell } from "./CrmShell-xk7AsITb.mjs";
 import { $ as CalendarCheck, D as Lightbulb, O as Handshake, U as CircleDot, W as CircleCheck, Z as ChartColumn, a as TrendingUp, b as MessageCircle, l as Send, r as Users, s as Target, tt as ArrowRight } from "../_libs/lucide-react.mjs";
 import { o as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
 import { t as supabase } from "./client-B1pZYDSU.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/crm.sprint-comercial-BZ42NhA7.js
+// node_modules/.nitro/vite/services/ssr/assets/crm.sprint-comercial-C212GK3X.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var GOALS = [

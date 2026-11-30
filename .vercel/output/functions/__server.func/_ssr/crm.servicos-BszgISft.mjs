@@ -3,10 +3,10 @@ import { f as useNavigate } from "../_libs/@tanstack/react-router+[...].mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { t as supabase } from "./client-B1pZYDSU.mjs";
 import { E as ListChecks, F as DollarSign, G as ChevronUp, J as ChevronDown, L as CreditCard, R as Copy, T as LoaderCircle, _ as Package, c as Sparkles, d as Save, m as Plus, o as Trash2, p as Power, u as Search, y as MessageSquareText, z as Clock } from "../_libs/lucide-react.mjs";
-import { n as CrmShell } from "./CrmShell-C0l_2Klf.mjs";
+import { n as CrmShell } from "./CrmShell-xk7AsITb.mjs";
 import { c as formatBRL, i as PAYMENT_LABELS, l as parseEntregaveis, s as buildServiceWhatsAppScripts, t as GENERAL_WHATSAPP_TEMPLATES, u as parseWhatsAppScripts } from "./types-Vh4Yfouc.mjs";
 import { o as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
-// node_modules/.nitro/vite/services/ssr/assets/crm.servicos-STrPqgD1.js
+// node_modules/.nitro/vite/services/ssr/assets/crm.servicos-BszgISft.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function ServicosPage() {

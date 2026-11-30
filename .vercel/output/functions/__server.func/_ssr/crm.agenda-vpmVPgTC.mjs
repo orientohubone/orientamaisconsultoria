@@ -4,10 +4,10 @@ import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { B as Clock3, J as ChevronDown, K as ChevronRight, Q as CalendarDays, Y as Check, d as Save, m as Plus, o as Trash2, q as ChevronLeft, t as X } from "../_libs/lucide-react.mjs";
 import { t as supabase } from "./client-B1pZYDSU.mjs";
 import { n as getDefaultClassNames, t as DayPicker } from "../_libs/react-day-picker.mjs";
-import { i as cn, n as CrmShell, r as buttonVariants, t as Button } from "./CrmShell-C0l_2Klf.mjs";
+import { i as cn, n as CrmShell, r as buttonVariants, t as Button } from "./CrmShell-xk7AsITb.mjs";
 import { o as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
-import { n as PopoverContent, r as PopoverTrigger, t as Popover } from "./popover-Bjv6wG5h.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/crm.agenda-CnRGC4cb.js
+import { n as PopoverContent, r as PopoverTrigger, t as Popover } from "./popover-CPjj1TAx.mjs";
+// node_modules/.nitro/vite/services/ssr/assets/crm.agenda-vpmVPgTC.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function Calendar({ className, classNames, showOutsideDays = true, captionLayout = "label", buttonVariant = "ghost", formatters, components, ...props }) {

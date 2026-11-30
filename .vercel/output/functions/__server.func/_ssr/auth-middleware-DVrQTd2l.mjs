@@ -1,6 +1,6 @@
-import { n as createMiddleware, o as getRequest } from "./server-BddSflnu.mjs";
+import { n as createMiddleware, o as getRequest } from "./server-h6jIxjjr.mjs";
 import { t as createClient } from "../_libs/supabase__supabase-js.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/auth-middleware-C6vemSmc.js
+// node_modules/.nitro/vite/services/ssr/assets/auth-middleware-DVrQTd2l.js
 var requireSupabaseAuth = createMiddleware({ type: "function" }).server(async ({ next }) => {
 	const SUPABASE_URL = process.env.SUPABASE_URL;
 	const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;

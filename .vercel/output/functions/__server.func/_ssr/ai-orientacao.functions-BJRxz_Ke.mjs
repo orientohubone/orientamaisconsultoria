@@ -1,7 +1,7 @@
-import { i as TSS_SERVER_FUNCTION, r as createServerFn } from "./server-BddSflnu.mjs";
+import { i as TSS_SERVER_FUNCTION, r as createServerFn } from "./server-h6jIxjjr.mjs";
 import { n as stringType, t as objectType } from "../_libs/zod.mjs";
-import { t as requireSupabaseAuth } from "./auth-middleware-C6vemSmc.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/ai-orientacao.functions-eGF7p2yf.js
+import { t as requireSupabaseAuth } from "./auth-middleware-DVrQTd2l.mjs";
+// node_modules/.nitro/vite/services/ssr/assets/ai-orientacao.functions-BJRxz_Ke.js
 var createServerRpc = (serverFnMeta, splitImportFn) => {
 	const url = "/_serverFn/" + serverFnMeta.id;
 	return Object.assign(splitImportFn, {
@@ -11,45 +11,47 @@ var createServerRpc = (serverFnMeta, splitImportFn) => {
 	});
 };
 var GEMINI_GATEWAY = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
-var LOVABLE_GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
-var MODEL = "gemini-2.5-flash";
-async function requestAI(url, key, providerName, body) {
-	const res = await fetch(url, {
+var MODELS = [
+	"gemini-3.8-flash",
+	"gemini-3-flash-preview",
+	"gemini-2.5-flash"
+];
+var RetryableAIError = class extends Error {
+	constructor(message) {
+		super(message);
+	}
+};
+async function requestAI(key, model, body) {
+	const res = await fetch(GEMINI_GATEWAY, {
 		method: "POST",
 		headers: {
 			Authorization: `Bearer ${key}`,
 			"Content-Type": "application/json"
 		},
 		body: JSON.stringify({
-			model: MODEL,
+			model,
 			...body
 		})
 	});
-	if (res.status === 429) throw new Error(`Limite de uso da IA do ${providerName} atingido. Tente em instantes.`);
-	if (res.status === 401 || res.status === 403) throw new Error(`${providerName} rejeitou a chave de API.`);
-	if (!res.ok) throw new Error(`Erro da IA (${providerName}): ${res.status} ${await res.text()}`);
+	if (res.status === 401 || res.status === 403) throw new Error("Gemini rejeitou a chave de API.");
+	if (res.status === 429) throw new RetryableAIError("Limite de uso da IA do Gemini atingido. Tente em instantes.");
+	if (res.status >= 500 || res.status === 404) throw new RetryableAIError(res.status === 503 ? "Modelo do Gemini temporariamente sobrecarregado (503). Tente novamente em instantes." : `Erro da IA (Gemini ${model}): ${res.status} ${await res.text()}`);
+	if (!res.ok) throw new Error(`Erro da IA (Gemini): ${res.status} ${await res.text()}`);
 	return res.json();
 }
 async function callAI(body) {
-	const providers = [{
-		name: "Gemini",
-		url: GEMINI_GATEWAY,
-		key: process.env.GEMINI_API_KEY
-	}, {
-		name: "Lovable",
-		url: LOVABLE_GATEWAY,
-		key: process.env.LOVABLE_API_KEY
-	}].filter((p) => !!p.key);
-	if (providers.length === 0) throw new Error("Configure GEMINI_API_KEY ou LOVABLE_API_KEY para usar a IA.");
+	const apiKey = process.env.GEMINI_API_KEY;
+	if (!apiKey) throw new Error("Configure GEMINI_API_KEY para usar a IA.");
 	let lastError;
-	for (const provider of providers) try {
-		return await requestAI(provider.url, provider.key, provider.name, body);
+	for (const model of MODELS) for (let attempt = 0; attempt < 2; attempt++) try {
+		return await requestAI(apiKey, model, body);
 	} catch (error) {
 		lastError = error;
-		console.warn(`[AI] ${provider.name} falhou`, error);
+		if (!(error instanceof RetryableAIError)) throw error;
+		console.warn(`[AI] ${model} falhou (tentativa ${attempt + 1})`, error.message);
+		if (attempt === 0) await new Promise((r) => setTimeout(r, 1e3));
 	}
-	const message = lastError instanceof Error ? lastError.message : "Não foi possível chamar a IA agora. Verifique sua conexão ou a chave configurada.";
-	throw new Error(message);
+	throw lastError instanceof Error ? lastError : /* @__PURE__ */ new Error("Não foi possível consultar a IA do Gemini no momento.");
 }
 function ctx(l) {
 	return `Cliente: ${l.nome}
