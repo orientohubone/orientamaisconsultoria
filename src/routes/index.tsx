@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Target, Megaphone, Users, TrendingUp, PieChart, ClipboardCheck, Search, Lightbulb, Rocket, BarChart3, ArrowRight, CheckCircle2, Crosshair } from "lucide-react";
-import { useState } from "react";
+import { Target, Megaphone, Users, TrendingUp, PieChart, ClipboardCheck, Search, Lightbulb, Rocket, BarChart3, ArrowRight, CheckCircle2, Crosshair, CalendarDays, Clock3 } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import fernandoUrl from "@/assets/fernando-hero.jpg";
 import logoUrl from "@/assets/logo orientamais.png";
-import { supabase } from "@/integrations/supabase/client";
 import { Link } from "@tanstack/react-router";
+import { Calendar } from "@/components/ui/calendar";
+import { createPublicBooking, getBookedSlots } from "@/lib/agenda-public.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -52,10 +54,29 @@ function LogoBadge() {
   );
 }
 
+const TIME_SLOTS = Array.from({ length: 27 }, (_, index) => {
+  const minutes = 9 * 60 + index * 30;
+  return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+});
+
+function buildSlotDate(date: Date, time: string): Date {
+  const [hours, minutes] = time.split(":").map(Number);
+  const slot = new Date(date);
+  slot.setHours(hours, minutes, 0, 0);
+  return slot;
+}
+
 function Index() {
+  const fetchBookedSlots = useServerFn(getBookedSlots);
+  const submitPublicBooking = useServerFn(createPublicBooking);
+
   const [sent, setSent] = useState(false);
+  const [confirmedSlot, setConfirmedSlot] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [bookedSlots, setBookedSlots] = useState<string[]>([]);
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
+  const [selectedTime, setSelectedTime] = useState("");
   const [form, setForm] = useState({
     nome: "",
     whatsapp: "",
@@ -66,25 +87,104 @@ function Index() {
     objetivos_organizacionais: "",
   });
 
+  const refreshSlots = useCallback(async () => {
+    try {
+      const slots = await fetchBookedSlots();
+      setBookedSlots(slots);
+    } catch {
+      /* mantém slots atuais em caso de falha momentânea */
+    }
+  }, [fetchBookedSlots]);
+
+  useEffect(() => {
+    refreshSlots();
+    const interval = setInterval(refreshSlots, 30000);
+    const onFocus = () => refreshSlots();
+    window.addEventListener("focus", onFocus);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("focus", onFocus);
+    };
+  }, [refreshSlots]);
+
+  const blockedTimestamps = useMemo(
+    () => new Set(bookedSlots.map((iso) => new Date(iso).getTime())),
+    [bookedSlots],
+  );
+
+  const todayStart = useMemo(() => {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }, []);
+
+  const maxCalendarDate = useMemo(() => new Date(todayStart.getFullYear() + 1, 11, 31), [todayStart]);
+
+  const isSlotUnavailable = useCallback(
+    (date: Date, time: string) => {
+      const slot = buildSlotDate(date, time);
+      if (slot.getTime() <= Date.now()) return true;
+      return blockedTimestamps.has(slot.getTime());
+    },
+    [blockedTimestamps],
+  );
+
+  const isDateDisabled = useCallback(
+    (date: Date) => {
+      const day = date.getDay();
+      if (day === 0 || day === 6) return true;
+      if (date < todayStart) return true;
+      return TIME_SLOTS.every((time) => isSlotUnavailable(date, time));
+    },
+    [isSlotUnavailable, todayStart],
+  );
+
+  useEffect(() => {
+    if (selectedDate && selectedTime && isSlotUnavailable(selectedDate, selectedTime)) {
+      setSelectedTime("");
+    }
+  }, [isSlotUnavailable, selectedDate, selectedTime]);
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    setLoading(true);
-    const { error: dbError } = await supabase.from("leads").insert({
-      nome: form.nome.trim(),
-      whatsapp: form.whatsapp.trim(),
-      tipo_negocio: form.tipo_negocio.trim() || null,
-      cnpj: form.cnpj.trim() || null,
-      solucoes_prestadas: form.solucoes_prestadas.trim() || null,
-      desafios_reais: form.desafios_reais.trim() || null,
-      objetivos_organizacionais: form.objetivos_organizacionais.trim() || null,
-    });
-    setLoading(false);
-    if (dbError) {
-      setError("Não foi possível enviar agora. Tente novamente.");
+
+    if (!selectedDate || !selectedTime) {
+      setError("Escolha o melhor dia e horário para a sua orientação.");
       return;
     }
-    setSent(true);
+
+    const scheduledAt = buildSlotDate(selectedDate, selectedTime);
+    if (isSlotUnavailable(selectedDate, selectedTime)) {
+      setError("Este horário acabou de ser ocupado. Escolha outro horário disponível.");
+      setSelectedTime("");
+      refreshSlots();
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await submitPublicBooking({
+        data: {
+          nome: form.nome.trim(),
+          whatsapp: form.whatsapp.trim(),
+          tipo_negocio: form.tipo_negocio.trim() || null,
+          cnpj: form.cnpj.trim() || null,
+          solucoes_prestadas: form.solucoes_prestadas.trim() || null,
+          desafios_reais: form.desafios_reais.trim() || null,
+          objetivos_organizacionais: form.objetivos_organizacionais.trim() || null,
+          agendado_para: scheduledAt.toISOString(),
+        },
+      });
+      setConfirmedSlot(res.agendado_para);
+      setSent(true);
+      refreshSlots();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Não foi possível enviar agora. Tente novamente.");
+      refreshSlots();
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -107,12 +207,12 @@ function Index() {
 
       {/* HERO */}
       <section className="relative overflow-hidden" style={{ background: "var(--surface-stage)" }}>
-        <div className="max-w-6xl mx-auto px-4 md:px-6 pt-8 md:pt-24 grid md:grid-cols-2 gap-6 md:gap-12 items-end">
-          <div className="relative order-2 md:order-1 md:self-stretch h-[430px] sm:h-[460px] md:h-auto md:min-h-[420px] -mx-4 md:mx-0 md:-mt-24 md:-ml-[calc(max(0px,(100vw-72rem)/2)+1.5rem)] bg-[linear-gradient(to_bottom,var(--surface-stage)_0%,var(--surface-stage)_60%,var(--background)_100%)] md:bg-none">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 pt-8 md:pt-24 xl:pt-28 grid md:grid-cols-2 gap-6 md:gap-12 items-end">
+          <div className="relative order-2 md:order-1 md:self-stretch h-[430px] sm:h-[460px] md:h-auto md:min-h-[500px] lg:min-h-[560px] xl:min-h-[660px] 2xl:min-h-[740px] -mx-4 md:mx-0 md:-mt-24 xl:-mt-28 md:-ml-[calc(max(0px,(100vw-72rem)/2)+1.5rem)] bg-[linear-gradient(to_bottom,var(--surface-stage)_0%,var(--surface-stage)_60%,var(--background)_100%)] md:bg-none">
             <img
               src={fernandoUrl}
               alt="Fernando Ramalho — Consultor Orientamais"
-              className="absolute inset-0 h-full w-full object-cover object-[50%_48%] md:object-[50%_60%] [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.4)_4%,rgba(0,0,0,0.85)_8%,black_13%,black_72%,rgba(0,0,0,0.92)_78%,rgba(0,0,0,0.72)_84%,rgba(0,0,0,0.42)_90%,rgba(0,0,0,0.14)_96%,transparent_100%)] md:[mask-image:none]"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_48%] md:object-[50%_42%] xl:object-[50%_40%] [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.4)_4%,rgba(0,0,0,0.85)_8%,black_13%,black_72%,rgba(0,0,0,0.92)_78%,rgba(0,0,0,0.72)_84%,rgba(0,0,0,0.42)_90%,rgba(0,0,0,0.14)_96%,transparent_100%)] md:[mask-image:none]"
             />
             <div
               className="hidden md:block absolute inset-y-0 right-0 w-2/5 pointer-events-none"
@@ -125,16 +225,16 @@ function Index() {
             <img
               src="/selo-orientamais.png"
               alt="Selo Orientação Individual 100% Gratuita — Vagas Limitadas"
-              className="pointer-events-none select-none absolute z-10 right-3 top-[44%] sm:right-5 md:right-6 md:top-[48%] w-24 sm:w-28 md:w-32 lg:w-36 h-auto -rotate-6 drop-shadow-[0_12px_24px_rgba(0,0,0,0.28)]"
+              className="pointer-events-none select-none absolute z-10 right-3 top-[44%] sm:right-5 md:right-6 md:top-[52%] w-24 sm:w-28 md:w-32 lg:w-36 xl:w-40 h-auto -rotate-6 drop-shadow-[0_12px_24px_rgba(0,0,0,0.28)]"
             />
           </div>
-          <div className="order-1 md:order-2 pb-2 md:pb-24">
+          <div className="order-1 md:order-2 pb-2 md:pb-24 xl:pb-28">
             <Pill>Orientação 100% gratuita</Pill>
-            <h1 className="mt-4 md:mt-6 text-[2rem] sm:text-4xl md:text-6xl leading-[1.1] md:leading-[1.05] tracking-tight font-light">
+            <h1 className="mt-4 md:mt-6 text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl xl:text-[4.15rem] leading-[1.1] md:leading-[1.05] tracking-tight font-light">
               Orientação que gera <span className="font-extrabold">clareza.</span><br />
               Decisão que gera <span className="font-extrabold">resultado.</span>
             </h1>
-            <p className="mt-4 md:mt-6 text-sm md:text-base text-muted-foreground max-w-md">
+            <p className="mt-4 md:mt-6 text-sm md:text-base lg:text-lg text-muted-foreground max-w-md xl:max-w-lg">
               Soluções práticas para empreendedores que querem crescer com estratégia, método e direção.
             </p>
             <div className="mt-6 md:mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
@@ -280,7 +380,7 @@ function Index() {
       {/* CTA FORM */}
       <section id="agendar" className="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-20">
         <div className="grid md:grid-cols-5 gap-4">
-          <div className="relative overflow-hidden md:col-span-2 rounded-2xl md:rounded-3xl bg-accent text-accent-foreground p-6 md:p-10 flex flex-col justify-between">
+          <div className="relative overflow-hidden md:col-span-2 md:self-start md:sticky md:top-24 md:min-h-[540px] rounded-2xl md:rounded-3xl bg-accent text-accent-foreground p-6 md:p-10 flex flex-col justify-between">
             <img
               src="/pessoalaptop.jpg"
               alt=""
@@ -311,7 +411,25 @@ function Index() {
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
                 <div className="h-14 w-14 rounded-full bg-primary flex items-center justify-center"><CheckCircle2 className="h-7 w-7 text-primary-foreground" /></div>
                 <h3 className="mt-5 text-2xl font-bold">Vaga reservada!</h3>
-                <p className="mt-2 text-muted-foreground text-sm">Em breve entraremos em contato para agendar sua orientação gratuita.</p>
+                {confirmedSlot && (
+                  <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-card border border-border px-4 py-1.5 text-sm font-semibold">
+                    <CalendarDays className="h-4 w-4 text-primary" />
+                    {new Date(confirmedSlot).toLocaleDateString("pt-BR", {
+                      weekday: "short",
+                      day: "2-digit",
+                      month: "2-digit",
+                      year: "numeric",
+                    })}{" "}
+                    às{" "}
+                    {new Date(confirmedSlot).toLocaleTimeString("pt-BR", {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </p>
+                )}
+                <p className="mt-3 text-muted-foreground text-sm max-w-sm">
+                  Sua orientação já está confirmada na nossa agenda. Em breve entraremos em contato pelo WhatsApp.
+                </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -324,6 +442,85 @@ function Index() {
                 <div><label className="text-xs font-semibold text-muted-foreground">Soluções prestadas</label><textarea rows={2} value={form.solucoes_prestadas} onChange={(e) => setForm({ ...form, solucoes_prestadas: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Liste as soluções que você já entrega hoje" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition resize-none" /></div>
                 <div><label className="text-xs font-semibold text-muted-foreground">Desafios reais</label><textarea rows={2} value={form.desafios_reais} onChange={(e) => setForm({ ...form, desafios_reais: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="O que mais te trava hoje?" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition resize-none" /></div>
                 <div><label className="text-xs font-semibold text-muted-foreground">Objetivos</label><textarea rows={2} value={form.objetivos_organizacionais} onChange={(e) => setForm({ ...form, objetivos_organizacionais: e.target.value })} spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Onde você quer chegar?" className="mt-1.5 w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:border-foreground focus:outline-none transition resize-none" /></div>
+
+                <div className="rounded-2xl bg-card border border-border p-4 md:p-5 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-sm font-semibold">
+                      <CalendarDays className="h-4 w-4 text-primary" />
+                      <span>Escolha o melhor dia e horário</span>
+                    </div>
+                    <span className="text-[0.7rem] text-muted-foreground font-medium">
+                      Seg a Sex • 09:00 às 22:00
+                    </span>
+                  </div>
+
+                  <div className="grid lg:grid-cols-[auto_1fr] gap-4 items-start">
+                    <div className="rounded-xl border border-border bg-secondary/40 p-2 flex justify-center">
+                      <Calendar
+                        mode="single"
+                        captionLayout="dropdown"
+                        selected={selectedDate}
+                        onSelect={(date) => {
+                          setSelectedDate(date);
+                          setSelectedTime("");
+                        }}
+                        startMonth={todayStart}
+                        endMonth={maxCalendarDate}
+                        disabled={isDateDisabled}
+                        formatters={{
+                          formatMonthDropdown: (date) =>
+                            date.toLocaleDateString("pt-BR", { month: "short" }),
+                        }}
+                      />
+                    </div>
+
+                    <div className="space-y-2.5">
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                        <Clock3 className="h-3.5 w-3.5" />
+                        <span>
+                          {selectedDate
+                            ? `Horários para ${selectedDate.toLocaleDateString("pt-BR")}`
+                            : "Selecione um dia útil no calendário"}
+                        </span>
+                      </div>
+
+                      {selectedDate ? (
+                        <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                          {TIME_SLOTS.map((time) => {
+                            const unavailable = isSlotUnavailable(selectedDate, time);
+                            const active = selectedTime === time;
+                            return (
+                              <button
+                                key={time}
+                                type="button"
+                                disabled={unavailable}
+                                onClick={() => setSelectedTime(time)}
+                                className={`rounded-lg border px-2 py-2 text-xs font-semibold transition ${
+                                  active
+                                    ? "border-primary bg-primary text-primary-foreground"
+                                    : unavailable
+                                      ? "border-border/50 bg-muted/50 text-muted-foreground/45 line-through cursor-not-allowed"
+                                      : "border-border bg-background hover:border-foreground"
+                                }`}
+                              >
+                                {time}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-xs text-muted-foreground">
+                          Clique em uma data de segunda a sexta para ver os horários disponíveis.
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <p className="text-[0.72rem] text-muted-foreground leading-relaxed">
+                    Atendimento disponível de <strong>segunda a sexta, das 09:00 às 22:00</strong>. Sábados e domingos apenas mediante consulta prévia de viabilidade com o consultor.
+                  </p>
+                </div>
+
                 {error && <p className="text-xs text-destructive">{error}</p>}
                 <button disabled={loading} type="submit" className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground font-semibold py-3.5 hover:opacity-90 transition disabled:opacity-60">
                   {loading ? "Enviando..." : <>Garantir minha vaga <ArrowRight className="h-4 w-4" /></>}

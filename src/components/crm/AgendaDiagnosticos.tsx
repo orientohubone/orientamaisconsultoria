@@ -39,8 +39,8 @@ const STATUS: Record<AppointmentStatus, { label: string; className: string }> = 
   },
 };
 
-const TIME_SLOTS = Array.from({ length: 29 }, (_, index) => {
-  const minutes = 8 * 60 + index * 30;
+const TIME_SLOTS = Array.from({ length: 27 }, (_, index) => {
+  const minutes = 9 * 60 + index * 30;
   return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 });
 
@@ -126,12 +126,19 @@ export function AgendaDiagnosticos() {
     setSaving(true);
     setError(null);
     const { error: insertError } = await supabase.from("diagnostic_appointments").insert({
+      lead_id: selectedLead.id,
       nome: selectedLead.nome,
       empresa: selectedLead.tipo_negocio,
       whatsapp: selectedLead.whatsapp,
       agendado_para: scheduledAt.toISOString(),
       observacoes: selectedLead.desafios_reais,
     });
+    if (!insertError) {
+      await supabase
+        .from("leads")
+        .update({ agendado_para: scheduledAt.toISOString() })
+        .eq("id", selectedLead.id);
+    }
     setSaving(false);
     if (insertError) {
       setError(
